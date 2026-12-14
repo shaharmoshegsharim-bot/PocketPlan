@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF9F6" />
+  <title>כיס חכם — העוזר הפיננסי החכם שלך</title>
+
+  <!-- Optional Google Fonts with immediate system Hebrew font fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & ACCESSIBLE EDITORIAL NEO-BANK STYLING
+       ===================================================================== */
+    :root {
+      --bg-outer: #ECE9E2;
+      --bg-canvas: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F3F1EC;
+      --text-ink: #1A1A1F;
+      --text-muted: #575661;
+      --border-subtle: #ECEAE4;
+      --border-strong: #DCD8CE;
+
+      --emerald-deep: #047857;
+      --emerald-mint: #10B981;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --coral-deep: #C2410C;
+      --coral-soft: #F97362;
+      --coral-bg: #FFF7ED;
+      --coral-border: #FED7AA;
+
+      --indigo-royal: #4338CA;
+      --indigo-vibrant: #5B5CE6;
+      --indigo-bg: #EEF2FF;
+      --indigo-border: #C7D2FE;
+
+      --font-sans: 'Heebo', 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      --font-display: 'Rubik', 'Heebo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+
+      --radius-card: 22px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+
+      --shadow-card: 0 4px 20px -2px rgba(26, 26, 31, 0.05), 0 1px 3px 0 rgba(26, 26, 31, 0.03);
+      --shadow-elevated: 0 14px 36px -6px rgba(26, 26, 31, 0.14), 0 4px 12px -2px rgba(26, 26, 31, 0.06);
+      --shadow-nav: 0 -6px 24px rgba(26, 26, 31, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      font-family: var(--font-sans);
+      background-color: var(--bg-outer);
+      color: var(--text-ink);
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+
+    html.text-large {
+      font-size: 18px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background-color: var(--bg-outer);
+      color: var(--text-ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Accessible visible keyboard focus ring */
+    button, input, select, textarea, a {
+      font-family: inherit;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--indigo-royal);
+      outline-offset: 2px;
+    }
+
+    /* App Mobile-First Shell */
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 48px rgba(26, 26, 31, 0.08);
+    }
+    @media (min-width: 640px) {
+      .app-shell {
+        border-left: 1px solid var(--border-strong);
+        border-right: 1px solid var(--border-strong);
+      }
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 249, 246, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--emerald-deep), var(--emerald-mint));
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.22);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--text-ink);
+      line-height: 1.2;
+    }
+
+    .badge-beta {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--emerald-bg);
+      color: var(--emerald-deep);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(26, 26, 31, 0.04);
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sync-pill-btn {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(26, 26, 31, 0.04);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .sync-pill-btn:hover {
+      border-color: var(--emerald-mint);
+    }
+    .sync-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-mint);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background: var(--coral-deep);
+      color: #FFFFFF;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg-canvas);
+    }
+
+    /* Main Content Container */
+    .main-content {
+      flex: 1;
+      padding: 16px 16px 112px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Cards & Typography Helpers */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-lg {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--text-ink);
+      margin: 0;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--text-ink);
+      margin: 4px 0 2px;
+      line-height: 1.25;
+    }
+
+    .text-muted {
+      color: var(--text-muted);
+    }
+
+    .text-xs {
+      font-size: 0.75rem;
+    }
+
+    .text-sm {
+      font-size: 0.875rem;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--text-ink);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover {
+      background: #2C2C35;
+    }
+
+    .btn-emerald {
+      background: var(--emerald-deep);
+      color: #FFFFFF;
+    }
+    .btn-emerald:hover {
+      background: #065F46;
+    }
+
+    .btn-indigo {
+      background: var(--indigo-royal);
+      color: #FFFFFF;
+    }
+    .btn-indigo:hover {
+      background: #3730A3;
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-ink);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      background: #E8E5DD;
+    }
+
+    .btn-soft-indigo {
+      background: var(--indigo-bg);
+      color: var(--indigo-royal);
+      border-color: var(--indigo-border);
+    }
+
+    .btn-soft-emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald-deep);
+      border-color: var(--emerald-border);
+    }
+
+    .btn-danger {
+      background: #FEF2F2;
+      color: var(--coral-deep);
+      border-color: #FECACA;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 11px;
+      font-size: 0.75rem;
+      border-radius: 12px;
+    }
+
+    /* Inputs, Selects, Sliders */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--text-ink);
+      font-size: 0.9375rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    /* Range Slider */
+    input[type="range"].slider {
+      width: 100%;
+      height: 28px;
+      background: transparent;
+      cursor: pointer;
+      accent-color: var(--indigo-royal);
+    }
+
+    /* Chips & Pills */
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+    .chip {
+      min-height: 40px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .chip.active {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border-color: var(--text-ink);
+    }
+
+    /* Alert Banners */
+    .alert-box {
+      border-radius: var(--radius-card);
+      padding: 16px;
+      border: 1px solid var(--coral-border);
+      background: var(--coral-bg);
+      color: var(--text-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .alert-box.warn-amber {
+      background: #FFFBEB;
+      border-color: #FDE68A;
+    }
+
+    /* Small Wins Banner */
+    .wins-banner {
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #064E3B 0%, var(--emerald-deep) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 35;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-nav);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .nav-btn {
+      min-height: 54px;
+      border-radius: 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .nav-btn.active {
+      background: var(--indigo-bg);
+      color: var(--indigo-royal);
+    }
+    .nav-label {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* Toast with Undo */
+    .toast-wrap {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 24px);
+      max-width: 416px;
+    }
+    .toast-card {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .toast-undo {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FCD34D;
+      font-weight: 800;
+      font-size: 0.8125rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Modal / Drawer Backdrop */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(26, 26, 31, 0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .drawer-backdrop.open {
+      display: flex;
+    }
+    @media (min-width: 640px) {
+      .drawer-backdrop.open {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88dvh;
+      background: var(--bg-card);
+      border-radius: 24px 24px 0 0;
+      box-shadow: var(--shadow-elevated);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    @media (min-width: 640px) {
+      .drawer-panel {
+        border-radius: 24px;
+      }
+    }
+
+    .drawer-head {
+      padding: 14px 18px;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div class="brand-title-row">
+            <span class="brand-name">כיס חכם</span>
+            <span class="badge-beta">בטא</span>
+          </div>
+          <div id="header-subtitle" class="brand-sub">העוזר הפיננסי שלך בגובה העיניים</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="sync-pill-btn" onclick="openSyncModal()" aria-label="חיבור כרטיסי אשראי וחשבונות">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="header-sync-label" class="num">2 כרטיסים</span>
+        </button>
+
+        <button type="button" class="icon-btn" onclick="openNotificationsDrawer()" aria-label="התראות שמירה על החיסכון ורדאר הוצאות">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
+          <span id="notif-badge" class="notif-badge hidden num">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" onclick="openSettingsDrawer()" aria-label="הגדרות, גודל טקסט והיכרות ראשונה">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main View Container -->
+    <main id="main-content" class="main-content" role="main" aria-live="polite"></main>
+
+    <!-- Toast Notification with Undo -->
+    <div id="undo-toast" class="toast-wrap hidden" role="status" aria-live="assertive">
+      <div class="toast-card">
+        <div style="min-width:0;">
+          <div id="toast-title" style="font-size:0.875rem;font-weight:800;">נשמר</div>
+          <div id="toast-desc" style="font-size:0.75rem;color:#D6D3CB;margin-top:2px;line-height:1.45;" class="hidden"></div>
+        </div>
+        <button id="toast-undo-btn" type="button" class="toast-undo" onclick="performUndo()">ביטול</button>
+      </div>
+    </div>
+
+    <!-- Bottom 5-Tab Navigation -->
+    <nav class="bottom-nav" aria-label="ניווט ראשי">
+      <div class="nav-grid">
+        <button type="button" class="nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="nav-label">בית</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="impulse" onclick="switchTab('impulse')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="10" y1="15" x2="10" y2="9"/><line x1="14" y1="15" x2="14" y2="9"/></svg>
+          <span class="nav-label">בדיקת קנייה</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="compare" onclick="switchTab('compare')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span class="nav-label">איפה זול</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="plan" onclick="switchTab('plan')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          <span class="nav-label">תוכנית ויעדים</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="invest" onclick="switchTab('invest')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          <span class="nav-label">השקעות בכיף</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Shared Modal / Bottom Drawer -->
+    <div id="drawer-backdrop" class="drawer-backdrop" onclick="handleBackdropClick(event)">
+      <div id="drawer-panel" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div class="drawer-head">
+          <h2 id="drawer-title" class="section-title">עריכה</h2>
+          <button type="button" class="icon-btn" onclick="closeDrawer()" aria-label="סגירת חלון">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       2. SANDBOX-SAFE STORAGE & STATE MANAGEMENT
+       ===================================================================== */
+    const STORAGE_KEY = 'kis_hacham_safe_v2';
+    let memoryFallbackStore = null;
+
+    function safeReadStorage() {
+      try {
+        if (window.localStorage) {
+          return window.localStorage.getItem(STORAGE_KEY);
+        }
+      } catch (_err) {
+        // Sandboxed iframe without localStorage access -> use memory fallback
+      }
+      return memoryFallbackStore;
+    }
+
+    function safeWriteStorage(serialized) {
+      memoryFallbackStore = serialized;
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+        }
+      } catch (_err) {
+        // Ignore SecurityError in restricted iframes
+      }
+    }
+
+    function cloneData(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    const DEFAULT_STATE = {
+      activeTab: 'dashboard',
+      textSize: 'normal', // 'normal' | 'large'
+      onboardingOpen: false,
+      onboardingStep: 1,
+      onboardingDraft: {
+        ageGroup: '18-21',
+        overspendFreq: 'לפעמים',
+        mainAnnoyance: 'קניות רגעיות ומשלוחים'
+      },
+      demoAlertOverride: 'auto', // 'auto' | '75' | '90' | '100'
+      showCeilingBreakdown: false,
+      dismissedRadarIds: [],
+
+      profile: {
+        name: 'נועה',
+        age: 21,
+        city: 'נתניה',
+        monthlyIncome: 5200,
+        paydayDay: 10,
+        monthlyWorkHours: 140,
+        savingsMode: 'amount', // 'amount' | 'percent'
+        monthlySavingsTarget: 1200,
+        monthlySavingsPercent: 23,
+        alertThresholds: {
+          early: 75,
+          urgent: 90,
+          breach: 100
+        }
+      },
+
+      categories: [
+        { id: 'cat_food', name: 'אוכל בחוץ וקפה', icon: '☕', budget: 1100 },
+        { id: 'cat_grocery', name: 'סופר ופארם', icon: '🛒', budget: 950 },
+        { id: 'cat_shop', name: 'ביגוד וקניות', icon: '🛍️', budget: 750 },
+        { id: 'cat_transport', name: 'תחב״צ ובילויים', icon: '🚌', budget: 700 },
+        { id: 'cat_subs', name: 'מנויים ושירותים', icon: '📱', budget: 300 }
+      ],
+
+      connectedAccounts: [
+        { id: 'acc_max', provider: 'מקס (MAX)', last4: '4821', type: 'כרטיס אשראי', connected: true, lastSync: 'לפני רגע' },
+        { id: 'acc_cal', provider: 'כאל (CAL)', last4: '9104', type: 'כרטיס אשראי', connected: true, lastSync: 'לפני רגע' },
+        { id: 'acc_isracard', provider: 'ישראכרט', last4: '3319', type: 'כרטיס אשראי', connected: false, lastSync: 'טרם חובר' },
+        { id: 'acc_bank', provider: 'בנק הפועלים / לאומי (בנקאות פתוחה)', last4: 'עו״ש', type: 'חשבון עובר ושב', connected: false, lastSync: 'טרם חובר' }
+      ],
+
+      transactions: [
+        { id: 'tx_1', merchant: 'וולט — המבורגר וצ׳יפס', amount: 89, categoryId: 'cat_food', date: '2026-12-13', time: '23:35', source: 'מקס •4821' },
+        { id: 'tx_2', merchant: 'קופיקס הרצל', amount: 14, categoryId: 'cat_food', date: '2026-12-13', time: '09:15', source: 'מקס •4821' },
+        { id: 'tx_3', merchant: 'רמי לוי פולג', amount: 318, categoryId: 'cat_grocery', date: '2026-12-11', time: '17:20', source: 'כאל •9104' },
+        { id: 'tx_4', merchant: 'רב-קו / רכבת ישראל', amount: 112, categoryId: 'cat_transport', date: '2026-12-10', time: '08:05', source: 'מקס •4821' },
+        { id: 'tx_5', merchant: 'זארה / בייסיק', amount: 340, categoryId: 'cat_shop', date: '2026-12-08', time: '19:40', source: 'כאל •9104' },
+        { id: 'tx_6', merchant: 'ספוטיפיי + iCloud', amount: 64, categoryId: 'cat_subs', date: '2026-12-05', time: '07:00', source: 'מקס •4821' }
+      ],
+
+      goals: [
+        { id: 'goal_1', name: 'מחשב נייד ללימודים ולעבודה', targetPrice: 4200, savedAmount: 1850, targetDate: '2027-04-15', priority: 1, emoji: '💻' },
+        { id: 'goal_2', name: 'טיול אחרי מבחנים / חו״ל', targetPrice: 6500, savedAmount: 1400, targetDate: '2027-09-01', priority: 2, emoji: '✈️' },
+        { id: 'goal_3', name: 'כרית ביטחון / מעבר דירה', targetPrice: 12000, savedAmount: 2400, targetDate: '2028-02-01', priority: 3, emoji: '🔑' }
+      ],
+
+      impulseDraft: {
+        itemName: 'אוזניות אלחוטיות חדשות',
+        price: 380,
+        categoryId: 'cat_shop',
+        gutCheck: 'impulse' // 'need' | 'planned' | 'impulse'
+      },
+
+      coolingOff: [
+        { id: 'cool_1', name: 'קפוצ׳ון ספורטיבי', price: 240, categoryId: 'cat_shop', addedAt: Date.now() - 5 * 3600 * 1000 }
+      ],
+
+      smallWins: [
+        { id: 'win_1', name: 'ויתרתי על משלוח לילה ובישלתי פסטה', amount: 85, date: '2026-12-12' },
+        { id: 'win_2', name: 'קפה מהבית במקום בית קפה', amount: 68, date: '2026-12-09' }
+      ],
+
+      compareCity: 'נתניה',
+      compareCategory: 'super',
+      productQuery: 'אוזניות',
+      productSearchResult: null,
+      tipsFilter: 'personalized', // 'personalized' | 'all'
+
+      communityTips: [
+        { id: 'tip_1', title: 'מארז קפה ומאפה ב-12 ₪ בקופיקס ליד המכללה/התחנה במקום קפה ב-24 ₪', category: 'coffee', linkedCatId: 'cat_food', city: 'נתניה', savings: 120, votes: 44, voted: false, author: 'עומר כ.' },
+        { id: 'tip_2', title: 'איסוף עצמי במקום משלוח לילי חוסך כ-25 ₪ להזמנה וגם מגיע חם יותר', category: 'coffee', linkedCatId: 'cat_food', city: 'כל הארץ', savings: 150, votes: 79, voted: true, author: 'דניאל א.' },
+        { id: 'tip_3', title: 'קנייה מרוכזת ברמי לוי / אושר עד בפולג במקום השלמות בפיצוצייה', category: 'super', linkedCatId: 'cat_grocery', city: 'נתניה', savings: 180, votes: 53, voted: false, author: 'מאיה ל.' },
+        { id: 'tip_4', title: 'אביזרי טלפון וכבלים ב-KSP / אייבורי במקום דוכני קניון יקרים', category: 'gadgets', linkedCatId: 'cat_shop', city: 'נתניה', savings: 90, votes: 38, voted: false, author: 'יונתן ר.' },
+        { id: 'tip_5', title: 'אפליקציית Too Good To Go למאפיות בסוף יום ב-15–20 ₪', category: 'coffee', linkedCatId: 'cat_food', city: 'תל אביב', savings: 110, votes: 61, voted: false, author: 'שירה מ.' }
+      ],
+
+      investing: {
+        activeCardIdx: 0,
+        completedCards: ['card_compound'],
+        completedSteps: ['step_cushion'],
+        monthlyDeposit: 300,
+        years: 5,
+        annualRate: 7
+      }
+    };
+
+    let state = loadAppState();
+    let undoStackSnapshot = null;
+    let toastTimeout = null;
+    let sliderToastTimeout = null;
+
+    function loadAppState() {
+      try {
+        const raw = safeReadStorage();
+        if (!raw) return cloneData(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneData(DEFAULT_STATE),
+          ...parsed,
+          profile: { ...cloneData(DEFAULT_STATE.profile), ...(parsed.profile || {}) },
+          impulseDraft: { ...cloneData(DEFAULT_STATE.impulseDraft), ...(parsed.impulseDraft || {}) },
+          investing: { ...cloneData(DEFAULT_STATE.investing), ...(parsed.investing || {}) }
+        };
+      } catch (_err) {
+        return cloneData(DEFAULT_STATE);
+      }
+    }
+
+    function persistState(toastTitle = null, prevSnapshot = null, toastDesc = null) {
+      safeWriteStorage(JSON.stringify(state));
+      applyTextSizeClass();
+      syncHeaderIndicators();
+      if (toastTitle) {
+        showToast(toastTitle, prevSnapshot, toastDesc);
+      }
+    }
+
+    function showToast(title, prevSnapshot = null, desc = null) {
+      const wrap = document.getElementById('undo-toast');
+      const titleEl = document.getElementById('toast-title');
+      const descEl = document.getElementById('toast-desc');
+      const undoBtn = document.getElementById('toast-undo-btn');
+
+      titleEl.textContent = title;
+      if (desc) {
+        descEl.textContent = desc;
+        descEl.classList.remove('hidden');
+      } else {
+        descEl.textContent = '';
+        descEl.classList.add('hidden');
+      }
+
+      undoStackSnapshot = prevSnapshot ? cloneData(prevSnapshot) : null;
+      undoBtn.classList.toggle('hidden', !undoStackSnapshot);
+      wrap.classList.remove('hidden');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        wrap.classList.add('hidden');
+        undoStackSnapshot = null;
+      }, desc ? 7500 : 5000);
+    }
+
+    function performUndo() {
+      if (!undoStackSnapshot) return;
+      state = cloneData(undoStackSnapshot);
+      undoStackSnapshot = null;
+      document.getElementById('undo-toast').classList.add('hidden');
+      persistState('הפעולה בוטלה והנתונים שוחזרו');
+      renderAll();
+    }
+
+    function buildCeilingToastContent(prefixLabel = 'גג ההוצאות הבטוח עודכן') {
+      const income = Number(state.profile.monthlyIncome) || 0;
+      const savings = getEffectiveSavingsTarget();
+      const ceiling = getSafeSpendingCeiling();
+      return {
+        title: `${prefixLabel}: ${formatILS(ceiling)}`,
+        desc: `חישוב: הכנסה (${formatILS(income)}) − יעד חיסכון (${formatILS(savings)}) = ${formatILS(ceiling)} מותר להוציא בלי לפגוע בחיסכון.`
+      };
+    }
+
+    /* =====================================================================
+       3. FINANCIAL CALCULATIONS & RADAR HELPERS
+       ===================================================================== */
+    function formatILS(amount) {
+      const num = Math.round(Number(amount) || 0);
+      return '₪' + num.toLocaleString('he-IL');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCategoryById(id) {
+      return state.categories.find(c => c.id === id) || { id: 'cat_food', name: 'כללי', icon: '💳', budget: 500 };
+    }
+
+    function getEffectiveSavingsTarget() {
+      const income = Math.max(0, Number(state.profile.monthlyIncome) || 0);
+      if (state.profile.savingsMode === 'percent') {
+        const pct = Math.max(0, Math.min(90, Number(state.profile.monthlySavingsPercent) || 0));
+        return Math.round((income * pct) / 100);
+      }
+      return Math.max(0, Number(state.profile.monthlySavingsTarget) || 0);
+    }
+
+    function getSafeSpendingCeiling() {
+      const income = Math.max(0, Number(state.profile.monthlyIncome) || 0);
+      const savings = getEffectiveSavingsTarget();
+      return Math.max(0, income - savings);
+    }
+
+    function getTotalSpent() {
+      return state.transactions.reduce((sum, tx) => sum + (Number(tx.amount) || 0), 0);
+    }
+
+    function getTotalPlannedBudget() {
+      return state.categories.reduce((sum, c) => sum + (Number(c.budget) || 0), 0);
+    }
+
+    function getHourlyRate() {
+      const income = Math.max(500, Number(state.profile.monthlyIncome) || 5200);
+      const hours = Math.max(20, Number(state.profile.monthlyWorkHours) || 140);
+      return Math.max(15, Math.round(income / hours));
+    }
+
+    function getSavingsGuardStatus() {
+      const ceiling = getSafeSpendingCeiling();
+      const savingsTarget = getEffectiveSavingsTarget();
+      const actualSpent = getTotalSpent();
+      const th = state.profile.alertThresholds || { early: 75, urgent: 90, breach: 100 };
+
+      let simulatedSpent = actualSpent;
+      if (state.demoAlertOverride === '75') simulatedSpent = Math.round(ceiling * (th.early / 100));
+      if (state.demoAlertOverride === '90') simulatedSpent = Math.round(ceiling * (th.urgent / 100));
+      if (state.demoAlertOverride === '100') simulatedSpent = ceiling + 240;
+
+      const ratio = ceiling > 0 ? Math.round((simulatedSpent / ceiling) * 100) : 100;
+      const remainingBeforeSavings = Math.max(0, ceiling - simulatedSpent);
+      const savingsAtRisk = Math.min(savingsTarget, Math.max(0, simulatedSpent - ceiling));
+
+      let level = 'safe';
+      if (simulatedSpent > ceiling || ratio >= th.breach) {
+        level = 'breach';
+      } else if (ratio >= th.urgent) {
+        level = 'urgent';
+      } else if (ratio >= th.early) {
+        level = 'early';
+      }
+
+      return {
+        ceiling,
+        savingsTarget,
+        actualSpent,
+        simulatedSpent,
+        ratio,
+        remainingBeforeSavings,
+        savingsAtRisk,
+        level
+      };
+    }
+
+    function getUnusualRadarItems() {
+      const items = [];
+      const dismissed = state.dismissedRadarIds || [];
+
+      // 1. Late night delivery / food check
+      const lateFood = state.transactions.filter(tx => {
+        if (tx.categoryId !== 'cat_food' || !tx.time) return false;
+        const hour = parseInt(tx.time.split(':')[0], 10);
+        return !isNaN(hour) && (hour >= 22 || hour < 5);
+      });
+      if (lateFood.length > 0 && !dismissed.includes('radar_late')) {
+        const sumLate = lateFood.reduce((s, t) => s + Number(t.amount), 0);
+        items.push({
+          id: 'radar_late',
+          badge: 'הוצאת לילה',
+          title: `זוהו ${lateFood.length} הזמנות בשעות הלילה (${formatILS(sumLate)})`,
+          desc: 'הזמנות מאוחרות כוללות לרוב דמי משלוח ותוספות שקל לוותר עליהן מראש.',
+          catId: 'cat_food'
+        });
+      }
+
+      // 2. Category exceeding budget
+      state.categories.forEach(cat => {
+        const spent = state.transactions
+          .filter(t => t.categoryId === cat.id)
+          .reduce((s, t) => s + Number(t.amount), 0);
+        const rid = 'radar_over_' + cat.id;
+        if (cat.budget > 0 && spent > cat.budget && !dismissed.includes(rid)) {
+          items.push({
+            id: rid,
+            badge: 'חריגה מתקציב',
+            title: `הוצאת ${formatILS(spent)} ב${cat.name} (תקציב: ${formatILS(cat.budget)})`,
+            desc: `חרגת ב-${formatILS(spent - cat.budget)} מהתקציב המתוכנן לקטגוריה זו החודש.`,
+            catId: cat.id
+          });
+        }
+      });
+
+      return items;
+    }
+
+    function calculateGoalProjection(goal, monthlyAllocation) {
+      const target = Math.max(100, Number(goal.targetPrice) || 1000);
+      const saved = Math.max(0, Number(goal.savedAmount) || 0);
+      const remaining = Math.max(0, target - saved);
+      const percent = Math.min(100, Math.round((saved / target) * 100));
+      const alloc = Math.max(50, Number(monthlyAllocation) || 200);
+
+      const monthsNeeded = remaining === 0 ? 0 : Math.max(1, Math.ceil(remaining / alloc));
+      const requiredMonthly = remaining === 0 ? 0 : Math.ceil(remaining / Math.max(1, monthsNeeded));
+      const requiredWeekly = Math.ceil(requiredMonthly / 4.33);
+
+      const projDate = new Date(2026, 11, 14); // Dec 14, 2026
+      projDate.setMonth(projDate.getMonth() + monthsNeeded);
+      const monthNames = ['ינו׳', 'פבר׳', 'מרץ', 'אפר׳', 'מאי', 'יוני', 'יולי', 'אוג׳', 'ספט׳', 'אוק׳', 'נוב׳', 'דצמ׳'];
+      const projectedLabel = remaining === 0
+        ? 'הושג!'
+        : `${monthNames[projDate.getMonth()]} ${projDate.getFullYear()}`;
+
+      return { percent, remaining, requiredMonthly, requiredWeekly, projectedLabel };
+    }
+
+    /* =====================================================================
+       4. NAVIGATION, TEXT SIZE & HEADER INDICATORS
+       ===================================================================== */
+    function applyTextSizeClass() {
+      document.documentElement.classList.toggle('text-large', state.textSize === 'large');
+    }
+
+    function syncHeaderIndicators() {
+      const connectedCount = state.connectedAccounts.filter(a => a.connected).length;
+      const syncLabelEl = document.getElementById('header-sync-label');
+      if (syncLabelEl) {
+        syncLabelEl.textContent = `${connectedCount} מחוברים`;
+      }
+
+      const guard = getSavingsGuardStatus();
+      const radarCount = getUnusualRadarItems().length;
+      const alertCount = (guard.level !== 'safe' ? 1 : 0) + radarCount;
+      const badgeEl = document.getElementById('notif-badge');
+      if (badgeEl) {
+        badgeEl.textContent = String(alertCount);
+        badgeEl.classList.toggle('hidden', alertCount === 0);
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === state.activeTab;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      persistState();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* =====================================================================
+       5. TAB 1: בית (DASHBOARD)
+       ===================================================================== */
+    function renderDashboardTab() {
+      const guard = getSavingsGuardStatus();
+      const radarItems = getUnusualRadarItems();
+      const totalWins = state.smallWins.reduce((s, w) => s + Number(w.amount), 0);
+      const barPct = guard.ceiling > 0 ? Math.min(100, Math.round((guard.simulatedSpent / guard.ceiling) * 100)) : 100;
+
+      let alertBannerHtml = '';
+      if (guard.level === 'breach') {
+        alertBannerHtml = `
+          <section class="alert-box" aria-label="התראת חריגה מהחיסכון">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:0.75rem;font-weight:800;color:var(--coral-deep);">🚨 חצית את גג ההוצאות הבטוח (${guard.ratio}%)</span>
+              <span class="text-xs text-muted num">גג: ${formatILS(guard.ceiling)}</span>
+            </div>
+            <p class="text-sm" style="margin:0;font-weight:600;">
+              הוצאת ${formatILS(guard.simulatedSpent)}. כרגע <strong>${formatILS(guard.savingsAtRisk)}</strong> מתוך יעד החיסכון (${formatILS(guard.savingsTarget)}) נמצאים בסיכון.
+            </p>
+            <div class="grid-3">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openCategoryEditor('cat_food')">עריכת תקציב</button>
+              <button type="button" class="btn btn-soft-emerald btn-sm" onclick="openIncomeSavingsEditor()">עדכון חיסכון</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="switchTab('impulse')">מצב עצירה</button>
+            </div>
+          </section>
+        `;
+      } else if (guard.level === 'urgent') {
+        alertBannerHtml = `
+          <section class="alert-box" aria-label="אזהרה דחופה לפני פגיעה בחיסכון">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:0.75rem;font-weight:800;color:var(--coral-deep);">⚠️ התראה דחופה: הגעת ל-${guard.ratio}% מהגג הבטוח</span>
+              <span class="text-xs num" style="font-weight:700;">נשארו ${formatILS(guard.remainingBeforeSavings)}</span>
+            </div>
+            <p class="text-sm" style="margin:0;">
+              נותרו רק <strong>${formatILS(guard.remainingBeforeSavings)}</strong> להוצאה לפני שמתחילים לגעת ביעד החיסכון של ${formatILS(guard.savingsTarget)}.
+            </p>
+            <div class="grid-2">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openCategoryEditor('cat_food')">עריכת תקציב</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="switchTab('impulse')">מעבר למצב עצירה</button>
+            </div>
+          </section>
+        `;
+      } else if (guard.level === 'early') {
+        alertBannerHtml = `
+          <section class="alert-box warn-amber" aria-label="תזכורת מוקדמת על גג ההוצאות">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span style="font-size:0.75rem;font-weight:800;color:#92400E;">🔔 תזכורת מוקדמת: עברת ${guard.ratio}% מהגג הבטוח</span>
+              <span class="text-xs num" style="font-weight:700;">נשארו ${formatILS(guard.remainingBeforeSavings)}</span>
+            </div>
+            <p class="text-sm" style="margin:0;">
+              החיסכון שלך (${formatILS(guard.savingsTarget)}) עדיין מוגן, ויש לך עוד <strong>${formatILS(guard.remainingBeforeSavings)}</strong> עד הגג.
+            </p>
+            <div class="grid-2">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openCategoryEditor('cat_food')">עריכת תקציב</button>
+              <button type="button" class="btn btn-soft-emerald btn-sm" onclick="openIncomeSavingsEditor()">עדכון יעד חיסכון</button>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Open Banking Demo Badge Strip -->
+          <div class="card" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="badge-beta" style="background:var(--indigo-bg);color:var(--indigo-royal);border-color:var(--indigo-border);">הדמיה — נתוני דוגמה</span>
+                <span class="text-xs text-muted num">סונכרן לפני רגע</span>
+              </div>
+              <div class="text-xs text-muted" style="margin-top:2px;">בנקאות פתוחה (קריאה בלבד, ללא שמירת CVV או סיסמה)</div>
+            </div>
+            <button type="button" class="btn btn-soft-emerald btn-sm" onclick="syncNewTransactionsNow()">סנכרן עסקאות חדשות</button>
+          </div>
+
+          <!-- Hero Safe-to-Spend Card -->
+          <section class="card-lg" aria-label="תקרת הוצאות בטוחה">
+            <div class="section-header">
+              <div>
+                <div class="text-xs text-muted num">היי ${escapeHtml(state.profile.name)} • יום משכורת: ${state.profile.paydayDay} לחודש</div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;">
+                  <h1 class="section-title" style="font-size:1.125rem;">מותר להוציא בלי לפגוע בחיסכון</h1>
+                  <button type="button" class="btn btn-soft-indigo btn-sm" style="min-height:32px;padding:4px 10px;" onclick="toggleCeilingBreakdown()">
+                    איך זה מחושב? ${state.showCeilingBreakdown ? '▲' : '▼'}
+                  </button>
+                </div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openIncomeSavingsEditor()" aria-label="עריכת הכנסה חודשית ויעד חיסכון">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                <span>עריכה</span>
+              </button>
+            </div>
+
+            ${state.showCeilingBreakdown ? `
+              <div style="background:var(--indigo-bg);border:1px solid var(--indigo-border);border-radius:16px;padding:12px;margin-bottom:14px;font-size:0.8125rem;">
+                <div style="font-weight:800;color:var(--indigo-royal);margin-bottom:4px;">פירוט החישוב:</div>
+                <div class="num">הכנסה חודשית (${formatILS(state.profile.monthlyIncome)}) − יעד חיסכון (${formatILS(guard.savingsTarget)}) = <strong>גג הוצאות בטוח ${formatILS(guard.ceiling)}</strong>.</div>
+                <div class="text-xs text-muted" style="margin-top:4px;">ספי התראה נוכחיים: ${state.profile.alertThresholds.early}% תזכורת, ${state.profile.alertThresholds.urgent}% אזהרה דחופה, ${state.profile.alertThresholds.breach}% חריגה.</div>
+              </div>
+            ` : ''}
+
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;">
+              <div>
+                <div class="font-display num" style="font-size:2.25rem;font-weight:800;line-height:1.1;color:${guard.level === 'breach' ? 'var(--coral-deep)' : 'var(--emerald-deep)'};">
+                  ${formatILS(guard.remainingBeforeSavings)}
+                </div>
+                <div class="text-xs text-muted num" style="margin-top:4px;">מתוך גג הוצאות בטוח של <strong>${formatILS(guard.ceiling)}</strong></div>
+              </div>
+              <div style="background:var(--emerald-bg);border:1px solid var(--emerald-border);border-radius:16px;padding:8px 12px;text-align:center;">
+                <div style="font-size:0.6875rem;font-weight:700;color:var(--emerald-deep);">מוגן לחיסכון</div>
+                <div class="font-display num" style="font-size:1rem;font-weight:800;color:var(--emerald-deep);">${formatILS(guard.savingsTarget)}</div>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${barPct}%;background:${guard.level === 'breach' ? 'var(--coral-deep)' : guard.level === 'urgent' ? '#D97706' : 'var(--emerald-mint)'};"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;" class="text-xs text-muted num">
+              <span>הוצאות החודש: <strong style="color:var(--text-ink);">${formatILS(guard.simulatedSpent)}</strong> (${guard.ratio}%)</span>
+              <span>הכנסה: ${formatILS(state.profile.monthlyIncome)}</span>
+            </div>
+
+            <!-- Live Demo Alert Toggle -->
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="text-xs" style="font-weight:700;color:var(--text-muted);">בדיקת התראה:</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                ${[
+                  { id: 'auto', label: 'אמיתי' },
+                  { id: '75', label: '75%' },
+                  { id: '90', label: '90%' },
+                  { id: '100', label: 'חריגה' }
+                ].map(opt => `
+                  <button type="button" class="chip ${state.demoAlertOverride === opt.id ? 'active' : ''}" style="min-height:34px;padding:4px 10px;" onclick="setDemoAlertMode('${opt.id}')">${opt.label}</button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Dynamic Guard Alert Banner -->
+          ${alertBannerHtml}
+
+          <!-- Quick Action Buttons -->
+          <div class="grid-2">
+            <button type="button" class="card" style="text-align:right;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px;" onclick="switchTab('impulse')">
+              <span style="font-size:1.5rem;">🤔</span>
+              <div>
+                <div style="font-weight:800;font-size:0.875rem;">בדיקת קנייה</div>
+                <div class="text-xs text-muted">כמה שעות עבודה זה?</div>
+              </div>
+            </button>
+            <button type="button" class="card" style="text-align:right;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px;" onclick="openSyncModal()">
+              <span style="font-size:1.5rem;">💳</span>
+              <div>
+                <div style="font-weight:800;font-size:0.875rem;">חיבור כרטיסים</div>
+                <div class="text-xs text-muted">מקס, כאל, ישראכרט</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Unusual Spending Radar -->
+          ${radarItems.length > 0 ? `
+            <section aria-label="רדאר הוצאות חריגות" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <h2 class="section-title">🕵️ רדאר הוצאות חריגות</h2>
+                <span class="text-xs text-muted">זיהוי אוטומטי</span>
+              </div>
+              ${radarItems.map(r => `
+                <div class="card" style="display:flex;flex-direction:column;gap:8px;padding:14px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span style="font-size:0.75rem;font-weight:800;color:var(--coral-deep);background:var(--coral-bg);border:1px solid var(--coral-border);padding:2px 9px;border-radius:999px;">${escapeHtml(r.badge)}</span>
+                    <button type="button" class="btn btn-secondary btn-sm" style="min-height:32px;padding:2px 8px;" onclick="dismissRadar('${r.id}')">סגור</button>
+                  </div>
+                  <div style="font-weight:800;font-size:0.875rem;">${escapeHtml(r.title)}</div>
+                  <div class="text-xs text-muted">${escapeHtml(r.desc)}</div>
+                  <div>
+                    <button type="button" class="btn btn-soft-indigo btn-sm" onclick="openCategoryEditor('${r.catId}')">עריכת תקציב קטגוריה</button>
+                  </div>
+                </div>
+              `).join('')}
+            </section>
+          ` : ''}
+
+          <!-- Small Wins Vault -->
+          <section class="wins-banner" aria-label="כספת ניצחונות קטנים">
+            <div>
+              <div style="font-size:0.75rem;font-weight:700;opacity:0.9;">כספת ניצחונות קטנים 🏆</div>
+              <div class="font-display num" style="font-size:1.5rem;font-weight:800;">${formatILS(totalWins)}</div>
+              <div class="text-xs num" style="opacity:0.9;">נחסכו מ-${state.smallWins.length} קניות שוויתרת עליהן</div>
+            </div>
+            <button type="button" class="btn btn-sm" style="background:#FFFFFF;color:var(--emerald-deep);" onclick="switchTab('impulse')">הוסף ניצחון</button>
+          </section>
+
+          <!-- Recent Transactions (Editable & Deletable) -->
+          <section aria-label="תנועות אחרונות" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <h2 class="section-title">הוצאות אחרונות</h2>
+                <div class="text-xs text-muted">עריכה, עדכון או מחיקה של כל תנועה</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openTransactionEditor(null)">+ הוספת תנועה</button>
+            </div>
+
+            ${state.transactions.length === 0 ? `
+              <div class="card" style="text-align:center;">
+                <div style="font-weight:700;">אין תנועות רשומות</div>
+                <div class="text-xs text-muted" style="margin-top:4px;">לחצו על "סנכרן עסקאות חדשות" או "+ הוספת תנועה".</div>
+              </div>
+            ` : state.transactions.map(tx => {
+              const cat = getCategoryById(tx.categoryId);
+              return `
+                <div class="card" style="padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                    <div style="width:42px;height:42px;border-radius:14px;background:var(--bg-subtle);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;">${cat.icon}</div>
+                    <div style="min-width:0;">
+                      <div style="font-weight:800;font-size:0.875rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(tx.merchant)}</div>
+                      <div class="text-xs text-muted num">${escapeHtml(cat.name)} • ${escapeHtml(tx.date || '')} ${escapeHtml(tx.time || '')} • ${escapeHtml(tx.source || 'ידני')}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                    <span class="font-display num" style="font-weight:800;font-size:0.9375rem;">-${formatILS(tx.amount)}</span>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="openTransactionEditor('${tx.id}')" aria-label="עריכת עסקה ${escapeHtml(tx.merchant)}">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                      <span>עריכה</span>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       6. TAB 2: בדיקת קנייה (IMPULSE CHECK + 24H COOLING-OFF + SMALL WINS)
+       ===================================================================== */
+    function renderImpulseTab() {
+      const draft = state.impulseDraft;
+      const price = Math.max(0, Number(draft.price) || 0);
+      const hourly = getHourlyRate();
+      const hoursNeeded = (price / hourly).toFixed(1);
+
+      const guard = getSavingsGuardStatus();
+      const crossesGuard = price > guard.remainingBeforeSavings;
+
+      const sortedGoals = [...state.goals].sort((a, b) => a.priority - b.priority);
+      const topGoal = sortedGoals[0];
+      const monthlySavings = Math.max(100, getEffectiveSavingsTarget());
+      const daysAdded = Math.max(1, Math.round(price / (monthlySavings / 30)));
+
+      let verdictTitle = 'קנייה רגעית — שווה לעצור רגע';
+      let verdictText = `זה שווה ${hoursNeeded} שעות עבודה ודוחה את "${topGoal ? topGoal.name : 'היעד שלך'}" בכ-${daysAdded} ימים. אם תוותרי עכשיו, הכסף יעבור לניצחון קטן.`;
+      if (draft.gutCheck === 'need') {
+        verdictTitle = 'צורך אמיתי';
+        verdictText = crossesGuard
+          ? `אם זה צורך חיוני — לכי על זה, אבל שימי לב שזה חורג ב-${formatILS(price - guard.remainingBeforeSavings)} מהגג הבטוח שלך.`
+          : `נשמע כמו צורך מוצדק שנכנס בתוך גג ההוצאות הבטוח שלך (${formatILS(guard.remainingBeforeSavings)} פנויים).`;
+      } else if (draft.gutCheck === 'planned') {
+        verdictTitle = 'פינוק מתוכנן';
+        verdictText = `מותר ליהנות מהעבודה שלך (${hoursNeeded} שעות עבודה). המתנה של 24 שעות תעזור לוודא שזה עדיין מרגיש שווה את זה מחר.`;
+      }
+
+      const totalWins = state.smallWins.reduce((s, w) => s + Number(w.amount), 0);
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <span class="badge-beta" style="background:var(--indigo-bg);color:var(--indigo-royal);border-color:var(--indigo-border);">מצב עצירה חכם • ללא שיפוטיות</span>
+            <h1 class="page-title">בדיקת קנייה לפני שמשלמים</h1>
+            <p class="text-sm text-muted" style="margin:0;">בודקים מה המשמעות האמיתית של הקנייה בשעות עבודה וביעדים שלך.</p>
+          </div>
+
+          <section class="card-lg" style="display:flex;flex-direction:column;gap:14px;" aria-label="מחשבון בדיקת קנייה">
+            <div class="field-group">
+              <label for="imp-name" class="field-label">מה בא לך לקנות?</label>
+              <input id="imp-name" type="text" class="input" value="${escapeHtml(draft.itemName)}" oninput="updateImpulseDraft('itemName', this.value)" placeholder="למשל: נעליים, אוזניות, פיצה" />
+            </div>
+
+            <div class="grid-2">
+              <div class="field-group">
+                <label for="imp-price" class="field-label">מחיר (₪)</label>
+                <input id="imp-price" type="number" min="0" class="input num" style="font-weight:800;" value="${price}" oninput="updateImpulseDraft('price', this.value)" />
+              </div>
+              <div class="field-group">
+                <label for="imp-cat" class="field-label">קטגוריה</label>
+                <select id="imp-cat" class="select" onchange="updateImpulseDraft('categoryId', this.value)">
+                  ${state.categories.map(c => `<option value="${c.id}" ${c.id === draft.categoryId ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div style="background:var(--bg-subtle);border-radius:16px;padding:12px;">
+                <div class="text-xs text-muted">שעות עבודה</div>
+                <div class="font-display num" style="font-size:1.375rem;font-weight:800;">${hoursNeeded} שעות</div>
+                <div class="text-xs text-muted num">לפי ~${formatILS(hourly)}/שעה</div>
+              </div>
+              <div style="background:var(--indigo-bg);border:1px solid var(--indigo-border);border-radius:16px;padding:12px;">
+                <div class="text-xs" style="color:var(--indigo-royal);font-weight:700;">השפעה על יעד #1</div>
+                <div class="font-display num" style="font-size:1.375rem;font-weight:800;color:var(--indigo-royal);">+${daysAdded} ימים</div>
+                <div class="text-xs" style="color:var(--indigo-royal);">${topGoal ? escapeHtml(topGoal.name) : 'היעד שלך'}</div>
+              </div>
+            </div>
+
+            <div style="border-radius:14px;padding:10px 12px;font-size:0.8125rem;font-weight:700;background:${crossesGuard ? 'var(--coral-bg)' : 'var(--emerald-bg)'};color:${crossesGuard ? 'var(--coral-deep)' : 'var(--emerald-deep)'};border:1px solid ${crossesGuard ? 'var(--coral-border)' : 'var(--emerald-border)'};">
+              ${crossesGuard ? '⚠️ קנייה זו חוצה את תקרת ההוצאות הבטוחה ופוגעת בחיסכון.' : '✅ נכנסת בתוך תקרת ההוצאות הבטוחה ללא פגיעה בחיסכון.'}
+            </div>
+
+            <!-- 3-Question Gut Check -->
+            <div class="field-group">
+              <span class="field-label">בדיקת בטן: מה זה באמת?</span>
+              <div class="grid-3">
+                ${[
+                  { id: 'need', label: 'צורך אמיתי' },
+                  { id: 'planned', label: 'פינוק מתוכנן' },
+                  { id: 'impulse', label: 'קנייה רגעית' }
+                ].map(opt => `
+                  <button type="button" class="btn btn-sm ${draft.gutCheck === opt.id ? 'btn-primary' : 'btn-secondary'}" onclick="updateImpulseDraft('gutCheck', '${opt.id}')">${opt.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:16px;padding:12px;">
+              <div class="text-xs" style="font-weight:800;color:var(--indigo-royal);margin-bottom:4px;">${escapeHtml(verdictTitle)}</div>
+              <p class="text-sm" style="margin:0;">${escapeHtml(verdictText)}</p>
+            </div>
+
+            <button type="button" class="btn btn-emerald" onclick="moveImpulseToWin()">🏆 ויתרתי — העבר ${formatILS(price)} לניצחון קטן</button>
+            <button type="button" class="btn btn-soft-indigo" onclick="moveImpulseToCooling()">⏳ המתנה של 24 שעות לפני החלטה</button>
+          </section>
+
+          <!-- 24-Hour Cooling-Off List -->
+          <section aria-label="רשימת המתנה 24 שעות" style="display:flex;flex-direction:column;gap:10px;">
+            <h2 class="section-title">בהמתנה 24 שעות (${state.coolingOff.length})</h2>
+            ${state.coolingOff.length === 0 ? `
+              <div class="card text-xs text-muted" style="text-align:center;">אין פריטים בהמתנה כרגע.</div>
+            ` : state.coolingOff.map(item => {
+              const elapsed = Math.min(24, Math.floor((Date.now() - item.addedAt) / 3600000));
+              const left = Math.max(0, 24 - elapsed);
+              return `
+                <div class="card" style="display:flex;flex-direction:column;gap:10px;padding:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                    <div>
+                      <div style="font-weight:800;font-size:0.875rem;">${escapeHtml(item.name)}</div>
+                      <div class="text-xs num" style="color:var(--indigo-royal);font-weight:700;">${left > 0 ? `נותרו ${left} שעות להמתנה` : 'עברו 24 שעות — מה הוחלט?'}</div>
+                    </div>
+                    <span class="font-display num" style="font-weight:800;">${formatILS(item.price)}</span>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-soft-emerald btn-sm" onclick="promoteCoolingItem('${item.id}')">ויתרתי — לניצחון 🏆</button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="openCoolingEditor('${item.id}')">עריכה</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="deleteCoolingItem('${item.id}')">מחיקה</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+
+          <!-- Small Wins Vault List -->
+          <section aria-label="רשימת ניצחונות קטנים" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h2 class="section-title num">ניצחונות קטנים (${formatILS(totalWins)})</h2>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openWinEditor(null)">+ הוספה</button>
+            </div>
+            ${state.smallWins.map(w => `
+              <div class="card" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div>
+                  <div style="font-weight:700;font-size:0.875rem;">${escapeHtml(w.name)}</div>
+                  <div class="text-xs num" style="color:var(--emerald-deep);font-weight:700;">+${formatILS(w.amount)} נחסכו</div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openWinEditor('${w.id}')">עריכה</button>
+              </div>
+            `).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       7. TAB 3: איפה זול (PRODUCT SEARCH BY LOCATION + PERSONALIZED & COMMUNITY TIPS)
+       ===================================================================== */
+    const CITIES_LIST = ['נתניה', 'תל אביב', 'חיפה', 'ירושלים', 'ראשון לציון', 'באר שבע'];
+
+    const PRODUCT_CATALOG = [
+      { keys: ['אוזני', 'מטען', 'כבל', 'עכבר', 'גאדג'], base: 140, cat: 'gadgets' },
+      { keys: ['חלב', 'ביצים', 'לחם', 'יוגורט', 'גבינה', 'טונה', 'סופר'], base: 24, cat: 'super' },
+      { keys: ['קפה', 'אייס', 'מאפה', 'כריך', 'פיצה', 'בורגר'], base: 28, cat: 'coffee' },
+      { keys: ['שמפו', 'דאודורנט', 'סבון', 'משחת', 'פארם'], base: 36, cat: 'pharm' }
+    ];
+
+    function computeLocalProductOptions(queryText, cityName) {
+      const q = (queryText || 'מוצר').trim();
+      const lower = q.toLowerCase();
+      let matched = { base: 45, cat: 'super' };
+      for (const entry of PRODUCT_CATALOG) {
+        if (entry.keys.some(k => lower.includes(k))) {
+          matched = entry;
+          break;
+        }
+      }
+
+      const city = CITIES_LIST.includes(cityName) ? cityName : 'נתניה';
+      const discountHub = city === 'נתניה'
+        ? 'רמי לוי / אושר עד — מתחם פולג וספיר, נתניה'
+        : `רשת מוזלת מרכזית — ${city}`;
+      const midHub = city === 'נתניה'
+        ? 'יוחננוף / גוד פארם — נתניה'
+        : `סניף שכונתי / פארם — ${city}`;
+      const highHub = city === 'נתניה'
+        ? 'מינימרקט / קניון במרכז נתניה'
+        : `חנות מרכזית / משלוח — ${city}`;
+
+      const cheapPrice = Math.max(6, Math.round(matched.base * 0.8));
+      const midPrice = Math.max(8, Math.round(matched.base * 0.96));
+      const highPrice = Math.max(12, Math.round(matched.base * 1.32));
+      const savedDiff = Math.max(3, highPrice - cheapPrice);
+
+      return {
+        query: q,
+        city,
+        savedDiff,
+        options: [
+          { store: discountHub, price: cheapPrice, tag: 'הכי זול באזור', best: true },
+          { store: midHub, price: midPrice, tag: 'מחיר ביניים', best: false },
+          { store: highHub, price: highPrice, tag: 'יקר יחסית', best: false }
+        ]
+      };
+    }
+
+    function runProductSearch(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('product-search-input');
+      const val = input ? input.value.trim() : state.productQuery;
+      state.productQuery = val || 'אוזניות';
+      state.productSearchResult = computeLocalProductOptions(state.productQuery, state.compareCity);
+      persistState();
+      renderMain();
+    }
+
+    function selectCompareCity(city) {
+      state.compareCity = city;
+      state.profile.city = city;
+      if (state.productSearchResult) {
+        state.productSearchResult = computeLocalProductOptions(state.productQuery, city);
+      }
+      persistState();
+      renderMain();
+    }
+
+    function detectGeoCity() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          () => {
+            selectCompareCity('נתניה');
+            showToast('המיקום עודכן: נתניה');
+          },
+          () => {
+            selectCompareCity('נתניה');
+            showToast('המיקום הוגדר לנתניה (אפשר לבחור כל עיר למעלה)');
+          },
+          { timeout: 2500 }
+        );
+      } else {
+        selectCompareCity('נתניה');
+        showToast('המיקום הוגדר לנתניה');
+      }
+    }
+
+    function saveDiffToWins(label, diffAmount) {
+      const snap = cloneData(state);
+      state.smallWins.unshift({
+        id: 'win_' + Date.now(),
+        name: `חיסכון בהשוואת מחיר (${label})`,
+        amount: Math.max(1, Number(diffAmount) || 10),
+        date: '2026-12-14'
+      });
+      persistState(`נוספו ${formatILS(diffAmount)} לניצחונות הקטנים`, snap);
+      renderMain();
+    }
+
+    function getPersonalizedTips() {
+      const spendByCat = {};
+      state.transactions.forEach(t => {
+        spendByCat[t.categoryId] = (spendByCat[t.categoryId] || 0) + (Number(t.amount) || 0);
+      });
+      const topCatIds = Object.entries(spendByCat)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 2)
+        .map(([id]) => id);
+
+      const city = state.compareCity || state.profile.city || 'נתניה';
+
+      return state.communityTips.map(tip => {
+        const matchesCat = topCatIds.includes(tip.linkedCatId);
+        const matchesCity = tip.city === city || tip.city === 'כל הארץ';
+        const catSpend = spendByCat[tip.linkedCatId] || 0;
+        const estSave = catSpend > 0 ? Math.max(tip.savings, Math.round(catSpend * 0.2)) : tip.savings;
+
+        let reason = '';
+        if (matchesCat && matchesCity) {
+          reason = `מותאם להוצאות שלך ב${getCategoryById(tip.linkedCatId).name} + אזור ${city}`;
+        } else if (matchesCat) {
+          reason = `כי הוצאת ${formatILS(catSpend)} ב${getCategoryById(tip.linkedCatId).name}`;
+        } else if (matchesCity) {
+          reason = `רלוונטי לאזור ${city}`;
+        }
+
+        return {
+          ...tip,
+          isPersonal: matchesCat || matchesCity,
+          reason,
+          estSave
+        };
+      }).sort((a, b) => (b.isPersonal ? 1 : 0) - (a.isPersonal ? 1 : 0) || b.votes - a.votes);
+    }
+
+    function renderCompareTab() {
+      const res = state.productSearchResult || computeLocalProductOptions(state.productQuery, state.compareCity);
+      const allScoredTips = getPersonalizedTips();
+      const visibleTips = state.tipsFilter === 'personalized'
+        ? allScoredTips.filter(t => t.isPersonal)
+        : allScoredTips;
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <span class="badge-beta">חיפוש לפי מיקום + טיפים אישיים</span>
+            <h1 class="page-title">איפה הכי זול לקנות?</h1>
+            <p class="text-sm text-muted" style="margin:0;">כתבי מוצר ובחרי עיר כדי לראות איפה משתלם יותר באזור שלך.</p>
+          </div>
+
+          <!-- Location & Product Search Card -->
+          <section class="card-lg" style="display:flex;flex-direction:column;gap:12px;" aria-label="חיפוש מוצר לפי מיקום">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="text-xs" style="font-weight:800;color:var(--emerald-deep);">📍 מיקום נוכחי: ${escapeHtml(state.compareCity)}</span>
+              <button type="button" class="btn btn-soft-emerald btn-sm" style="min-height:34px;padding:4px 10px;" onclick="detectGeoCity()">זיהוי מיקום</button>
+            </div>
+
+            <div class="chip-row" role="group" aria-label="בחירת עיר">
+              ${CITIES_LIST.map(c => `
+                <button type="button" class="chip ${state.compareCity === c ? 'active' : ''}" onclick="selectCompareCity('${c}')">${c}</button>
+              `).join('')}
+            </div>
+
+            <form onsubmit="runProductSearch(event)" style="display:flex;gap:8px;">
+              <label for="product-search-input" class="sr-only">שם מוצר</label>
+              <input id="product-search-input" type="text" class="input" value="${escapeHtml(state.productQuery)}" placeholder="למשל: אוזניות, חלב, אייס קפה, שמפו" />
+              <button type="submit" class="btn btn-primary" style="flex-shrink:0;">חפש</button>
+            </form>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${['אוזניות', 'חלב', 'אייס קפה', 'שמפו'].map(q => `
+                <button type="button" class="chip" style="min-height:32px;padding:3px 9px;" onclick="state.productQuery='${q}'; runProductSearch(null);">${q}</button>
+              `).join('')}
+            </div>
+
+            <!-- Search Results -->
+            <div style="border-top:1px solid var(--border-subtle);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span class="text-xs" style="font-weight:800;">תוצאות עבור "${escapeHtml(res.query)}" (${escapeHtml(res.city)})</span>
+                <span class="badge-beta num">חיסכון עד ${formatILS(res.savedDiff)}</span>
+              </div>
+
+              ${res.options.map(opt => `
+                <div style="border-radius:16px;padding:12px;border:1px solid ${opt.best ? 'var(--emerald-border)' : 'var(--border-subtle)'};background:${opt.best ? 'var(--emerald-bg)' : 'var(--bg-canvas)'};display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                  <div>
+                    <div style="font-weight:800;font-size:0.875rem;">${escapeHtml(opt.store)}</div>
+                    <span class="text-xs" style="font-weight:700;color:${opt.best ? 'var(--emerald-deep)' : 'var(--text-muted)'};">${escapeHtml(opt.tag)}</span>
+                  </div>
+                  <div style="text-align:left;">
+                    <div class="font-display num" style="font-weight:800;font-size:1.125rem;color:${opt.best ? 'var(--emerald-deep)' : 'var(--text-ink)'};">${formatILS(opt.price)}</div>
+                    ${opt.best ? `<button type="button" class="btn btn-soft-emerald btn-sm" style="min-height:30px;padding:2px 8px;margin-top:4px;" onclick="saveDiffToWins('${escapeHtml(res.query)}', ${res.savedDiff})">+ שמור חיסכון</button>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Personalized & Community Tips -->
+          <section aria-label="טיפים מותאמים אישית וקהילתיים" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <h2 class="section-title">טיפים אמיתיים מהשטח</h2>
+                <div class="text-xs text-muted">מותאמים להרגלי ההוצאה והמיקום שלך</div>
+              </div>
+              <button type="button" class="btn btn-emerald btn-sm" onclick="openTipEditor(null)">+ הוספת טיפ</button>
+            </div>
+
+            <div class="grid-2">
+              <button type="button" class="btn btn-sm ${state.tipsFilter === 'personalized' ? 'btn-indigo' : 'btn-secondary'}" onclick="setTipsFilter('personalized')">מותאמים אליי (${allScoredTips.filter(t => t.isPersonal).length})</button>
+              <button type="button" class="btn btn-sm ${state.tipsFilter === 'all' ? 'btn-primary' : 'btn-secondary'}" onclick="setTipsFilter('all')">כל הטיפים (${allScoredTips.length})</button>
+            </div>
+
+            ${visibleTips.map(tip => `
+              <article class="card" style="display:flex;flex-direction:column;gap:8px;padding:14px;">
+                ${tip.reason ? `<div class="text-xs" style="font-weight:800;color:var(--indigo-royal);background:var(--indigo-bg);padding:4px 10px;border-radius:10px;align-self:flex-start;">✨ ${escapeHtml(tip.reason)}</div>` : ''}
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span class="text-xs text-muted">📍 ${escapeHtml(tip.city)} • מאת ${escapeHtml(tip.author || 'קהילה')}</span>
+                  <span class="badge-beta num">חיסכון ~${formatILS(tip.estSave)}/חודש</span>
+                </div>
+                <div style="font-weight:800;font-size:0.875rem;">${escapeHtml(tip.title)}</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border-subtle);">
+                  <button type="button" class="btn btn-sm ${tip.voted ? 'btn-emerald' : 'btn-secondary'}" onclick="toggleTipVote('${tip.id}')">
+                    <span>👍 עזר לי</span>
+                    <span class="num">(${tip.votes})</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openTipEditor('${tip.id}')">עריכה</button>
+                </div>
+              </article>
+            `).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       8. TAB 4: תוכנית ויעדים (MONTHLY BUDGET + LONG-TERM BIG PURCHASES)
+       ===================================================================== */
+    function renderPlanTab() {
+      const income = Number(state.profile.monthlyIncome) || 0;
+      const savings = getEffectiveSavingsTarget();
+      const ceiling = getSafeSpendingCeiling();
+      const actualSpent = getTotalSpent();
+      const plannedSum = getTotalPlannedBudget();
+      const maxSlider = Math.max(500, Math.round(income * 0.75));
+
+      const sortedGoals = [...state.goals].sort((a, b) => a.priority - b.priority);
+      const primaryShare = Math.max(100, Math.round(savings * 0.6));
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <span class="badge-beta" style="background:var(--indigo-bg);color:var(--indigo-royal);border-color:var(--indigo-border);">תכנון חודשי ויעדים גדולים</span>
+            <h1 class="page-title">תוכנית ויעדים</h1>
+            <p class="text-sm text-muted" style="margin:0;">קובעים כמה משאירים בצד לחיסכון, והיעדים הגדולים מתעדכנים אוטומטית.</p>
+          </div>
+
+          <!-- Monthly Savings vs Safe Spending Slider Card -->
+          <section class="card-lg" style="display:flex;flex-direction:column;gap:12px;" aria-label="יעד חיסכון מול תקרת הוצאות">
+            <div class="section-header">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <h2 class="section-title">יעד חיסכון מול גג הוצאות</h2>
+                  <button type="button" class="btn btn-soft-indigo btn-sm" style="min-height:30px;padding:3px 9px;" onclick="toggleCeilingBreakdown()">איך זה מחושב?</button>
+                </div>
+                <div class="text-xs text-muted num">הכנסה: ${formatILS(income)} • משכורת ב-${state.profile.paydayDay} לחודש</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="openIncomeSavingsEditor()">עריכה</button>
+            </div>
+
+            ${state.showCeilingBreakdown ? `
+              <div style="background:var(--indigo-bg);border:1px solid var(--indigo-border);border-radius:14px;padding:10px 12px;font-size:0.8125rem;" class="num">
+                הכנסה (${formatILS(income)}) − חיסכון (${formatILS(savings)}) = <strong>${formatILS(ceiling)} גג הוצאות בטוח</strong>.
+              </div>
+            ` : ''}
+
+            <div style="background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:16px;padding:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span class="text-xs" style="font-weight:800;color:var(--emerald-deep);">חיסכון חודשי רצוי:</span>
+                <span class="font-display num" style="font-size:1.25rem;font-weight:800;color:var(--emerald-deep);">${formatILS(savings)}</span>
+              </div>
+              <label for="plan-savings-slider" class="sr-only">יעד חיסכון חודשי</label>
+              <input id="plan-savings-slider" type="range" class="slider" min="0" max="${maxSlider}" step="50" value="${savings}" oninput="onPlanSavingsSlider(this.value)" />
+              <div style="display:flex;justify-content:space-between;" class="text-xs text-muted num">
+                <span>₪0</span>
+                <span>מותר להוציא בלי לפגוע בחיסכון: <strong style="color:var(--text-ink);">${formatILS(ceiling)}</strong></span>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;" class="text-xs num">
+              <span>בפועל החודש: <strong style="color:var(--text-ink);">${formatILS(actualSpent)}</strong></span>
+              <span>תקציבי קטגוריות: <strong style="color:var(--text-ink);">${formatILS(plannedSum)}</strong></span>
+            </div>
+          </section>
+
+          <!-- Per-Category Planned vs Actual -->
+          <section aria-label="תקציב לפי קטגוריות" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <h2 class="section-title">מתוכנן מול בפועל לפי קטגוריה</h2>
+              <button type="button" class="btn btn-primary btn-sm" onclick="openCategoryEditor(null)">+ קטגוריה</button>
+            </div>
+
+            ${state.categories.map(cat => {
+              const spent = state.transactions.filter(t => t.categoryId === cat.id).reduce((s, t) => s + Number(t.amount), 0);
+              const pct = cat.budget > 0 ? Math.min(100, Math.round((spent / cat.budget) * 100)) : 0;
+              const over = spent > cat.budget;
+              return `
+                <div class="card" style="padding:13px 14px;display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="font-size:1.25rem;">${cat.icon}</span>
+                      <div>
+                        <div style="font-weight:800;font-size:0.875rem;">${escapeHtml(cat.name)}</div>
+                        <div class="text-xs text-muted num">בפועל <strong style="color:${over ? 'var(--coral-deep)' : 'var(--text-ink)'};">${formatILS(spent)}</strong> מתוך ${formatILS(cat.budget)}</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="openCategoryEditor('${cat.id}')">עריכה</button>
+                  </div>
+                  <div class="progress-track" style="height:9px;">
+                    <div class="progress-fill" style="width:${pct}%;background:${over ? 'var(--coral-deep)' : 'var(--emerald-mint)'};"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+
+          <!-- Long-Term Big Purchases Planner -->
+          <section aria-label="רכישות גדולות לטווח ארוך" style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <h2 class="section-title">רכישות גדולות לטווח ארוך</h2>
+                <div class="text-xs text-muted">מחשב נייד, טיול גדול, רכב ראשון או מעבר דירה</div>
+              </div>
+              <button type="button" class="btn btn-indigo btn-sm" onclick="openGoalEditor(null)">+ יעד גדול</button>
+            </div>
+
+            ${sortedGoals.map((g, idx) => {
+              const alloc = idx === 0 ? primaryShare : Math.max(100, Math.round((savings - primaryShare) / Math.max(1, sortedGoals.length - 1)));
+              const proj = calculateGoalProjection(g, alloc);
+              return `
+                <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                      <span style="font-size:1.5rem;">${escapeHtml(g.emoji || '🎯')}</span>
+                      <div>
+                        <span class="badge-beta num" style="background:var(--indigo-bg);color:var(--indigo-royal);border-color:var(--indigo-border);">עדיפות #${idx + 1}</span>
+                        <div style="font-weight:800;font-size:0.9375rem;margin-top:2px;">${escapeHtml(g.name)}</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="openGoalEditor('${g.id}')">עריכה</button>
+                  </div>
+
+                  <div style="display:flex;justify-content:space-between;" class="text-xs num">
+                    <span style="font-weight:800;color:var(--emerald-deep);">נחסך: ${formatILS(g.savedAmount)} (${proj.percent}%)</span>
+                    <span style="font-weight:800;">יעד: ${formatILS(g.targetPrice)}</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${proj.percent}%;background:var(--indigo-royal);"></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.6875rem;font-weight:700;color:var(--text-muted);" class="num">
+                    <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+                  </div>
+
+                  <div class="grid-3" style="text-align:center;">
+                    <div style="background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:12px;padding:8px;">
+                      <div style="font-size:0.6875rem;color:var(--text-muted);">לחודש</div>
+                      <div class="text-xs num" style="font-weight:800;">${formatILS(proj.requiredMonthly)}</div>
+                    </div>
+                    <div style="background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:12px;padding:8px;">
+                      <div style="font-size:0.6875rem;color:var(--text-muted);">לשבוע</div>
+                      <div class="text-xs num" style="font-weight:800;">${formatILS(proj.requiredWeekly)}</div>
+                    </div>
+                    <div style="background:var(--indigo-bg);border:1px solid var(--indigo-border);border-radius:12px;padding:8px;">
+                      <div style="font-size:0.6875rem;color:var(--indigo-royal);">צפי סיום</div>
+                      <div class="text-xs" style="font-weight:800;color:var(--indigo-royal);">${proj.projectedLabel}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       9. TAB 5: השקעות בכיף (15-MIN GUIDE + WHAT TO KNOW NOW + SIMULATOR)
+       ===================================================================== */
+    const PRACTICAL_STEPS = [
+      { id: 'step_cushion', label: 'שלב 1 (5 דק׳): כרית ביטחון קטנה בצד', desc: 'לפני הבורסה שומרים סכום נזיל לחירום כדי שלא תצטרכי למכור השקעות בלחץ.' },
+      { id: 'step_account', label: 'שלב 2 (7 דק׳): קופת גמל להשקעה או מסחר עצמאי', desc: 'להפקדות חודשיות קטנות בגיל צעיר: קופת גמל להשקעה פשוטה לפתיחה עם דמי ניהול נמוכים יחסית; לצבירות גדולות יותר בודקים חשבון מסחר עצמאי.' },
+      { id: 'step_auto', label: 'שלב 3 (3 דק׳): הוראת קבע ביום המשכורת', desc: `מעבירים אוטומטית ב-${state.profile.paydayDay} לחודש סכום קבוע — אפילו ₪200 — לפני שמתפתים לבזבז.` }
+    ];
+
+    const NOW_TRACKS = [
+      { title: 'קרן כספית שקלית', horizon: 'טווח קצר (חצי שנה – שנתיים)', risk: 'סיכון נמוך • נזילה', desc: 'עוקבת אחרי ריבית בנק ישראל ומתאימה לכסף שאולי תצטרכי בקרוב בלי תנודות מניות.' },
+      { title: 'מדד S&P 500 או מדד עולמי', horizon: 'טווח ארוך (5+ שנים)', risk: 'סיכון גבוה יותר בטווח קצר • צמיחה', desc: 'פיזור רחב על מאות חברות מובילות בעולם. מתאים לטווח ארוך בלבד ולא לכסף שצריך השנה.' },
+      { title: 'מסלול משולב (מניות + אג״ח)', horizon: 'טווח בינוני (3–5 שנים)', risk: 'סיכון בינוני • מאוזן', desc: 'משלב צמיחה של מניות עם יציבות יחסית של אגרות חוב.' }
+    ];
+
+    const BITE_CARDS = [
+      { id: 'card_compound', title: 'ריבית דריבית', text: 'הרווחים שלך מייצרים רווחים משל עצמם. להתחיל בגיל 20 עם סכום קטן עדיף על לחכות לסכום גדול בגיל 30.' },
+      { id: 'card_index', title: 'מדדים מפוזרים', text: 'במקום לנחש מניה אחת, מדד מפזר את הכסף על עשרות או מאות חברות.' },
+      { id: 'card_risk', title: 'סיכון מול זמן', text: 'ככל שטווח הזמן קצר יותר — כך מניות תנודתיות יותר. כסף לשימוש קרוב שומרים בנזיל/סולידי.' },
+      { id: 'card_fees', title: 'דמי ניהול ועמלות', text: 'דמי ניהול גבוהים שוחקים את התשואה לאורך שנים. תמיד משווים דמי ניהול לפני שמתחילים.' }
+    ];
+
+    function renderInvestTab() {
+      const inv = state.investing;
+      const idx = inv.activeCardIdx || 0;
+      const card = BITE_CARDS[idx] || BITE_CARDS[0];
+      const doneCard = inv.completedCards.includes(card.id);
+
+      const monthly = Math.max(100, Number(inv.monthlyDeposit) || 300);
+      const years = Math.max(1, Number(inv.years) || 5);
+      const rate = Number(inv.annualRate) || 7;
+      const r = rate / 100 / 12;
+      const n = years * 12;
+      const principal = monthly * n;
+      const futureVal = Math.round(monthly * ((Math.pow(1 + r, n) - 1) / r));
+      const profit = Math.max(0, futureVal - principal);
+
+      return `
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div>
+            <span class="badge-beta" style="background:var(--indigo-bg);color:var(--indigo-royal);border-color:var(--indigo-border);">השקעות בגובה העיניים</span>
+            <h1 class="page-title">השקעות בכיף</h1>
+            <p class="text-sm text-muted" style="margin:0;">איך מתחילים בפועל, מה כדאי להכיר עכשיו, וסימולטור צמיחה.</p>
+          </div>
+
+          <!-- 15-Minute Practical Starter -->
+          <section class="card-lg" style="display:flex;flex-direction:column;gap:10px;" aria-label="איך מתחילים בפועל תוך 15 דקות">
+            <h2 class="section-title">איך מתחילים בפועל תוך 15 דקות?</h2>
+            ${PRACTICAL_STEPS.map(st => {
+              const checked = inv.completedSteps.includes(st.id);
+              return `
+                <div style="background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span style="font-weight:800;font-size:0.875rem;">${escapeHtml(st.label)}</span>
+                    <button type="button" class="btn btn-sm ${checked ? 'btn-soft-emerald' : 'btn-secondary'}" style="min-height:34px;padding:4px 10px;" onclick="toggleInvestStep('${st.id}')">${checked ? 'בוצע ✓' : 'סמן'}</button>
+                  </div>
+                  <p class="text-xs text-muted" style="margin:0;">${escapeHtml(st.desc)}</p>
+                </div>
+              `;
+            }).join('')}
+          </section>
+
+          <!-- What to Know Now -->
+          <section aria-label="מה כדאי להכיר עכשיו" style="display:flex;flex-direction:column;gap:10px;">
+            <h2 class="section-title">מה כדאי להכיר עכשיו?</h2>
+            ${NOW_TRACKS.map(tr => `
+              <div class="card" style="display:flex;flex-direction:column;gap:6px;padding:14px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <span class="badge-beta" style="background:var(--indigo-bg);color:var(--indigo-royal);border-color:var(--indigo-border);">${escapeHtml(tr.horizon)}</span>
+                  <span class="text-xs text-muted">${escapeHtml(tr.risk)}</span>
+                </div>
+                <div style="font-weight:800;font-size:0.9375rem;">${escapeHtml(tr.title)}</div>
+                <p class="text-xs text-muted" style="margin:0;">${escapeHtml(tr.desc)}</p>
+              </div>
+            `).join('')}
+          </section>
+
+          <!-- 60-Second Bite-Sized Cards -->
+          <section class="card-lg" style="display:flex;flex-direction:column;gap:10px;" aria-label="כרטיסי לימוד של 60 שניות">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="text-xs" style="font-weight:800;color:var(--indigo-royal);">כרטיס ${idx + 1} מתוך ${BITE_CARDS.length}</span>
+              <span class="text-xs num" style="font-weight:700;color:var(--emerald-deep);">הושלמו ${inv.completedCards.length}/${BITE_CARDS.length}</span>
+            </div>
+            <div style="font-weight:800;font-size:1rem;">${escapeHtml(card.title)}</div>
+            <p class="text-sm" style="margin:0;">${escapeHtml(card.text)}</p>
+            <div style="display:flex;justify-content:space-between;gap:8px;padding-top:6px;">
+              <button type="button" class="btn btn-sm ${doneCard ? 'btn-soft-emerald' : 'btn-indigo'}" onclick="toggleBiteCard('${card.id}')">${doneCard ? 'הובנה ✓' : 'סימון כהבנתי'}</button>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="changeBiteCard(-1)">→</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="changeBiteCard(1)">←</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- What If Compound Simulator -->
+          <section class="card-lg" style="display:flex;flex-direction:column;gap:12px;" aria-label="סימולטור מה היה קורה אם">
+            <h2 class="section-title">סימולטור ״מה היה קורה אם״</h2>
+
+            <div class="field-group">
+              <div style="display:flex;justify-content:space-between;" class="text-xs">
+                <span style="font-weight:700;">הפקדה חודשית:</span>
+                <strong class="num" style="color:var(--indigo-royal);">${formatILS(monthly)}</strong>
+              </div>
+              <input type="range" class="slider" min="100" max="1500" step="50" value="${monthly}" oninput="updateSim('monthlyDeposit', this.value)" />
+            </div>
+
+            <div class="field-group">
+              <span class="text-xs" style="font-weight:700;">תקופה (שנים):</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${[1, 3, 5, 10, 15].map(y => `
+                  <button type="button" class="chip ${years === y ? 'active' : ''}" onclick="updateSim('years', ${y})">${y} שנ׳</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="text-xs" style="font-weight:700;">תשואה שנתית משוערת:</span>
+              <div class="grid-3">
+                ${[4, 7, 9].map(rt => `
+                  <button type="button" class="btn btn-sm ${rate === rt ? 'btn-indigo' : 'btn-secondary'}" onclick="updateSim('annualRate', ${rt})">${rt}%</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                <span class="text-xs" style="font-weight:700;">צפי משוער:</span>
+                <span class="font-display num" style="font-size:1.5rem;font-weight:800;color:var(--emerald-deep);">${formatILS(futureVal)}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;" class="text-xs text-muted num">
+                <span>הפקדות: ${formatILS(principal)}</span>
+                <span style="color:var(--emerald-deep);font-weight:700;">רווח משוער: +${formatILS(profit)}</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-muted" style="margin:0;background:var(--bg-subtle);padding:10px;border-radius:12px;">
+              <strong>הבהרה לימודית:</strong> הסימולציה וההסברים נועדו ללמידה בלבד ואינם מהווים ייעוץ השקעות אישי או הבטחת תשואה.
+            </p>
+          </section>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       10. MODALS / DRAWERS (EDIT EVERYTHING, SYNC, ALERTS, SETTINGS, ONBOARDING)
+       ===================================================================== */
+    function openDrawer(title, htmlBody) {
+      document.getElementById('drawer-title').textContent = title;
+      document.getElementById('drawer-body').innerHTML = htmlBody;
+      document.getElementById('drawer-backdrop').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawer-backdrop').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target && e.target.id === 'drawer-backdrop') {
+        closeDrawer();
+      }
+    }
+
+    function openIncomeSavingsEditor() {
+      const p = state.profile;
+      const effSavings = getEffectiveSavingsTarget();
+      openDrawer('עריכת הכנסה ויעד חיסכון', `
+        <form onsubmit="saveIncomeSavingsForm(event)" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-group">
+            <label for="f-name" class="field-label">שם פרטי</label>
+            <input id="f-name" type="text" class="input" required value="${escapeHtml(p.name)}" />
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="f-income" class="field-label">הכנסה חודשית (₪)</label>
+              <input id="f-income" type="number" min="500" class="input num" required value="${p.monthlyIncome}" />
+            </div>
+            <div class="field-group">
+              <label for="f-payday" class="field-label">יום משכורת בחודש</label>
+              <input id="f-payday" type="number" min="1" max="31" class="input num" required value="${p.paydayDay}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="f-sav-amt" class="field-label">יעד חיסכון חודשי (₪)</label>
+              <input id="f-sav-amt" type="number" min="0" class="input num" value="${effSavings}" />
+            </div>
+            <div class="field-group">
+              <label for="f-hours" class="field-label">שעות עבודה בחודש</label>
+              <input id="f-hours" type="number" min="10" class="input num" value="${p.monthlyWorkHours}" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">שמירה ועדכון גג הוצאות</button>
+        </form>
+      `);
+    }
+
+    function saveIncomeSavingsForm(e) {
+      e.preventDefault();
+      const snap = cloneData(state);
+      state.profile.name = document.getElementById('f-name').value.trim() || 'נועה';
+      state.profile.monthlyIncome = Math.max(500, Number(document.getElementById('f-income').value) || 5200);
+      state.profile.paydayDay = Math.max(1, Math.min(31, Number(document.getElementById('f-payday').value) || 10));
+      state.profile.savingsMode = 'amount';
+      state.profile.monthlySavingsTarget = Math.max(0, Number(document.getElementById('f-sav-amt').value) || 0);
+      state.profile.monthlyWorkHours = Math.max(10, Number(document.getElementById('f-hours').value) || 140);
+
+      const info = buildCeilingToastContent('גג ההוצאות הבטוח עודכן');
+      persistState(info.title, snap, info.desc);
+      closeDrawer();
+      renderMain();
+    }
+
+    function onPlanSavingsSlider(val) {
+      const snap = cloneData(state);
+      state.profile.savingsMode = 'amount';
+      state.profile.monthlySavingsTarget = Math.max(0, Number(val) || 0);
+      persistState();
+      renderMain();
+
+      clearTimeout(sliderToastTimeout);
+      sliderToastTimeout = setTimeout(() => {
+        const info = buildCeilingToastContent('יעד החיסכון עודכן');
+        showToast(info.title, snap, info.desc);
+      }, 300);
+    }
+
+    function openTransactionEditor(txId) {
+      const tx = txId ? state.transactions.find(t => t.id === txId) : null;
+      openDrawer(tx ? 'עריכת תנועה' : 'הוספת תנועה', `
+        <form onsubmit="saveTransactionForm(event, '${txId || ''}')" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-group">
+            <label for="tx-m" class="field-label">שם בית עסק / תיאור</label>
+            <input id="tx-m" type="text" class="input" required value="${tx ? escapeHtml(tx.merchant) : ''}" placeholder="למשל: קפה, סופר, אוטובוס" />
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="tx-a" class="field-label">סכום (₪)</label>
+              <input id="tx-a" type="number" min="1" class="input num" required value="${tx ? tx.amount : ''}" />
+            </div>
+            <div class="field-group">
+              <label for="tx-d" class="field-label">תאריך</label>
+              <input id="tx-d" type="date" class="input num" value="${tx ? (tx.date || '2026-12-14') : '2026-12-14'}" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="tx-c" class="field-label">קטגוריה</label>
+            <select id="tx-c" class="select">
+              ${state.categories.map(c => `<option value="${c.id}" ${tx && tx.categoryId === c.id ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn btn-primary">שמירה</button>
+            ${tx ? `<button type="button" class="btn btn-danger" onclick="deleteTransactionItem('${tx.id}')">מחיקה</button>` : `<button type="button" class="btn btn-secondary" onclick="closeDrawer()">ביטול</button>`}
+          </div>
+        </form>
+      `);
+    }
+
+    function saveTransactionForm(e, txId) {
+      e.preventDefault();
+      const snap = cloneData(state);
+      const data = {
+        merchant: document.getElementById('tx-m').value.trim(),
+        amount: Math.max(1, Number(document.getElementById('tx-a').value) || 0),
+        date: document.getElementById('tx-d').value || '2026-12-14',
+        categoryId: document.getElementById('tx-c').value
+      };
+      if (txId) {
+        const idx = state.transactions.findIndex(t => t.id === txId);
+        if (idx !== -1) state.transactions[idx] = { ...state.transactions[idx], ...data };
+      } else {
+        state.transactions.unshift({ id: 'tx_' + Date.now(), ...data, time: '12:30', source: 'ידני' });
+      }
+      persistState(txId ? 'התנועה עודכנה' : 'תנועה חדשה נוספה', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    function deleteTransactionItem(txId) {
+      const snap = cloneData(state);
+      state.transactions = state.transactions.filter(t => t.id !== txId);
+      persistState('התנועה נמחקה', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    function openCategoryEditor(catId) {
+      const cat = catId ? state.categories.find(c => c.id === catId) : null;
+      openDrawer(cat ? `עריכת ${cat.name}` : 'קטגוריה חדשה', `
+        <form onsubmit="saveCategoryForm(event, '${catId || ''}')" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="cat-n" class="field-label">שם קטגוריה</label>
+              <input id="cat-n" type="text" class="input" required value="${cat ? escapeHtml(cat.name) : ''}" />
+            </div>
+            <div class="field-group">
+              <label for="cat-i" class="field-label">אייקון</label>
+              <input id="cat-i" type="text" maxlength="2" class="input" style="text-align:center;" value="${cat ? escapeHtml(cat.icon) : '✨'}" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="cat-b" class="field-label">תקציב חודשי (₪)</label>
+            <input id="cat-b" type="number" min="0" class="input num" required value="${cat ? cat.budget : 400}" />
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn btn-primary">שמירה</button>
+            ${cat && state.categories.length > 1 ? `<button type="button" class="btn btn-danger" onclick="deleteCategoryItem('${cat.id}')">מחיקה</button>` : `<button type="button" class="btn btn-secondary" onclick="closeDrawer()">סגור</button>`}
+          </div>
+        </form>
+      `);
+    }
+
+    function saveCategoryForm(e, catId) {
+      e.preventDefault();
+      const snap = cloneData(state);
+      const name = document.getElementById('cat-n').value.trim();
+      const icon = document.getElementById('cat-i').value.trim() || '💳';
+      const budget = Math.max(0, Number(document.getElementById('cat-b').value) || 0);
+      if (catId) {
+        const idx = state.categories.findIndex(c => c.id === catId);
+        if (idx !== -1) state.categories[idx] = { ...state.categories[idx], name, icon, budget };
+      } else {
+        state.categories.push({ id: 'cat_' + Date.now(), name, icon, budget });
+      }
+      persistState('תקציב הקטגוריה נשמר', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    function deleteCategoryItem(catId) {
+      const snap = cloneData(state);
+      state.categories = state.categories.filter(c => c.id !== catId);
+      persistState('הקטגוריה נמחקה', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    function openGoalEditor(goalId) {
+      const g = goalId ? state.goals.find(item => item.id === goalId) : null;
+      openDrawer(g ? 'עריכת יעד גדול' : 'יעד רכישה גדול חדש', `
+        <form onsubmit="saveGoalForm(event, '${goalId || ''}')" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="g-name" class="field-label">שם היעד</label>
+              <input id="g-name" type="text" class="input" required value="${g ? escapeHtml(g.name) : ''}" placeholder="למשל: רכב ראשון" />
+            </div>
+            <div class="field-group">
+              <label for="g-emoji" class="field-label">אימוג׳י</label>
+              <input id="g-emoji" type="text" maxlength="2" class="input" style="text-align:center;" value="${g ? escapeHtml(g.emoji || '🎯') : '🎯'}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="g-target" class="field-label">סכום יעד (₪)</label>
+              <input id="g-target" type="number" min="100" class="input num" required value="${g ? g.targetPrice : 5000}" />
+            </div>
+            <div class="field-group">
+              <label for="g-saved" class="field-label">נחסך עד כה (₪)</label>
+              <input id="g-saved" type="number" min="0" class="input num" required value="${g ? g.savedAmount : 0}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="g-date" class="field-label">תאריך יעד</label>
+              <input id="g-date" type="date" class="input num" value="${g ? g.targetDate : '2027-08-01'}" />
+            </div>
+            <div class="field-group">
+              <label for="g-prio" class="field-label">עדיפות</label>
+              <select id="g-prio" class="select">
+                <option value="1" ${g && g.priority === 1 ? 'selected' : ''}>1 — גבוהה</option>
+                <option value="2" ${g && g.priority === 2 ? 'selected' : ''}>2 — בינונית</option>
+                <option value="3" ${g && g.priority === 3 ? 'selected' : ''}>3 — ארוכה</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn btn-indigo">שמירה</button>
+            ${g ? `<button type="button" class="btn btn-danger" onclick="deleteGoalItem('${g.id}')">מחיקה</button>` : `<button type="button" class="btn btn-secondary" onclick="closeDrawer()">סגור</button>`}
+          </div>
+        </form>
+      `);
+    }
+
+    function saveGoalForm(e, goalId) {
+      e.preventDefault();
+      const snap = cloneData(state);
+      const payload = {
+        name: document.getElementById('g-name').value.trim(),
+        emoji: document.getElementById('g-emoji').value.trim() || '🎯',
+        targetPrice: Math.max(100, Number(document.getElementById('g-target').value) || 1000),
+        savedAmount: Math.max(0, Number(document.getElementById('g-saved').value) || 0),
+        targetDate: document.getElementById('g-date').value || '2027-08-01',
+        priority: Number(document.getElementById('g-prio').value) || 1
+      };
+      if (goalId) {
+        const idx = state.goals.findIndex(item => item.id === goalId);
+        if (idx !== -1) state.goals[idx] = { ...state.goals[idx], ...payload };
+      } else {
+        state.goals.push({ id: 'goal_' + Date.now(), ...payload });
+      }
+      persistState('יעד הרכישה נשמר', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    function deleteGoalItem(goalId) {
+      const snap = cloneData(state);
+      state.goals = state.goals.filter(item => item.id !== goalId);
+      persistState('היעד נמחק', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    // Impulse & Wins Helpers
+    function updateImpulseDraft(field, value) {
+      state.impulseDraft[field] = field === 'price' ? Math.max(0, Number(value) || 0) : value;
+      persistState();
+      renderMain();
+      if (field === 'itemName' || field === 'price') {
+        const el = document.getElementById(field === 'itemName' ? 'imp-name' : 'imp-price');
+        if (el) {
+          el.focus();
+          if (el.type === 'text') {
+            const len = el.value.length;
+            el.setSelectionRange(len, len);
+          }
+        }
+      }
+    }
+
+    function moveImpulseToWin() {
+      const snap = cloneData(state);
+      const amt = Math.max(1, Number(state.impulseDraft.price) || 0);
+      const name = state.impulseDraft.itemName.trim() || 'קנייה רגעית';
+      state.smallWins.unshift({ id: 'win_' + Date.now(), name: `ויתרתי על: ${name}`, amount: amt, date: '2026-12-14' });
+      persistState(`נוספו ${formatILS(amt)} לניצחונות הקטנים`, snap);
+      renderMain();
+    }
+
+    function moveImpulseToCooling() {
+      const snap = cloneData(state);
+      state.coolingOff.unshift({
+        id: 'cool_' + Date.now(),
+        name: state.impulseDraft.itemName.trim() || 'פריט בהמתנה',
+        price: Math.max(1, Number(state.impulseDraft.price) || 0),
+        categoryId: state.impulseDraft.categoryId,
+        addedAt: Date.now()
+      });
+      persistState('הפריט נוסף להמתנה של 24 שעות', snap);
+      renderMain();
+    }
+
+    function promoteCoolingItem(id) {
+      const item = state.coolingOff.find(c => c.id === id);
+      if (!item) return;
+      const snap = cloneData(state);
+      state.coolingOff = state.coolingOff.filter(c => c.id !== id);
+      state.smallWins.unshift({ id: 'win_' + Date.now(), name: `ויתרתי אחרי המתנה: ${item.name}`, amount: item.price, date: '2026-12-14' });
+      persistState(`+${formatILS(item.price)} עברו לניצחונות קטנים`, snap);
+      renderMain();
+    }
+
+    function openCoolingEditor(id) {
+      const item = state.coolingOff.find(c => c.id === id);
+      if (!item) return;
+      openDrawer('עריכת פריט בהמתנה', `
+        <form onsubmit="saveCoolingForm(event, '${id}')" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-group">
+            <label for="cl-n" class="field-label">שם פריט</label>
+            <input id="cl-n" type="text" class="input" required value="${escapeHtml(item.name)}" />
+          </div>
+          <div class="field-group">
+            <label for="cl-p" class="field-label">מחיר (₪)</label>
+            <input id="cl-p" type="number" min="1" class="input num" required value="${item.price}" />
+          </div>
+          <button type="submit" class="btn btn-primary">שמירה</button>
+        </form>
+      `);
+    }
+
+    function saveCoolingForm(e, id) {
+      e.preventDefault();
+      const snap = cloneData(state);
+      const idx = state.coolingOff.findIndex(c => c.id === id);
+      if (idx !== -1) {
+        state.coolingOff[idx].name = document.getElementById('cl-n').value.trim();
+        state.coolingOff[idx].price = Math.max(1, Number(document.getElementById('cl-p').value) || 1);
+      }
+      persistState('פריט ההמתנה עודכן', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    function deleteCoolingItem(id) {
+      const snap = cloneData(state);
+      state.coolingOff = state.coolingOff.filter(c => c.id !== id);
+      persistState('הפריט נמחק מההמתנה', snap);
+      renderMain();
+    }
+
+    function openWinEditor(id) {
+      const w = id ? state.smallWins.find(item => item.id === id) : null;
+      openDrawer(w ? 'עריכת ניצחון קטן' : 'הוספת ניצחון קטן', `
+        <form onsubmit="saveWinForm(event, '${id || ''}')" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-group">
+            <label for="w-n" class="field-label">על מה ויתרת?</label>
+            <input id="w-n" type="text" class="input" required value="${w ? escapeHtml(w.name) : ''}" placeholder="למשל: קפה מהבית" />
+          </div>
+          <div class="field-group">
+            <label for="w-a" class="field-label">סכום שנחסך (₪)</label>
+            <input id="w-a" type="number" min="1" class="input num" required value="${w ? w.amount : 25}" />
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn btn-emerald">שמירה</button>
+            ${w ? `<button type="button" class="btn btn-danger" onclick="deleteWinItem('${w.id}')">מחיקה</button>` : `<button type="button" class="btn btn-secondary" onclick="closeDrawer()">סגור</button>`}
+          </div>
+        </form>
+      `);
+    }
+
+    function saveWinForm(e, id) {
+      e.preventDefault();
+      const snap = cloneData(state);
+      const name = document.getElementById('w-n').value.trim();
+      const amount = Math.max(1, Number(document.getElementById('w-a').value) || 1);
+      if (id) {
+        const idx = state.smallWins.findIndex(item => item.id === id);
+        if (idx !== -1) state.smallWins[idx] = { ...state.smallWins[idx], name, amount };
+      } else {
+        state.smallWins.unshift({ id: 'win_' + Date.now(), name, amount, date: '2026-12-14' });
+      }
+      persistState('הניצחון הקטן נשמר', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    function deleteWinItem(id) {
+      const snap = cloneData(state);
+      state.smallWins = state.smallWins.filter(item => item.id !== id);
+      persistState('הניצחון הוסר', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    // Tips Helpers
+    function setTipsFilter(mode) {
+      state.tipsFilter = mode;
+      persistState();
+      renderMain();
+    }
+
+    function toggleTipVote(tipId) {
+      const snap = cloneData(state);
+      const tip = state.communityTips.find(t => t.id === tipId);
+      if (!tip) return;
+      tip.voted = !tip.voted;
+      tip.votes += tip.voted ? 1 : -1;
+      persistState(tip.voted ? 'סימנת שהטיפ עזר לך 👍' : 'הסימון הוסר', snap);
+      renderMain();
+    }
+
+    function openTipEditor(tipId) {
+      const tip = tipId ? state.communityTips.find(t => t.id === tipId) : null;
+      openDrawer(tip ? 'עריכת טיפ' : 'הוספת טיפ מהשטח', `
+        <form onsubmit="saveTipForm(event, '${tipId || ''}')" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-group">
+            <label for="tp-title" class="field-label">הטיפ שלך</label>
+            <textarea id="tp-title" class="input" style="min-height:80px;" required>${tip ? escapeHtml(tip.title) : ''}</textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field-group">
+              <label for="tp-city" class="field-label">עיר / אזור</label>
+              <input id="tp-city" type="text" class="input" required value="${tip ? escapeHtml(tip.city) : escapeHtml(state.compareCity)}" />
+            </div>
+            <div class="field-group">
+              <label for="tp-save" class="field-label">חיסכון משוער (₪)</label>
+              <input id="tp-save" type="number" min="1" class="input num" required value="${tip ? tip.savings : 40}" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="tp-cat" class="field-label">קטגוריה קשורה</label>
+            <select id="tp-cat" class="select">
+              ${state.categories.map(c => `<option value="${c.id}" ${tip && tip.linkedCatId === c.id ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid-2">
+            <button type="submit" class="btn btn-emerald">שמירה</button>
+            ${tip ? `<button type="button" class="btn btn-danger" onclick="deleteTipItem('${tip.id}')">מחיקה</button>` : `<button type="button" class="btn btn-secondary" onclick="closeDrawer()">סגור</button>`}
+          </div>
+        </form>
+      `);
+    }
+
+    function saveTipForm(e, tipId) {
+      e.preventDefault();
+      const snap = cloneData(state);
+      const payload = {
+        title: document.getElementById('tp-title').value.trim(),
+        city: document.getElementById('tp-city').value.trim() || state.compareCity,
+        savings: Math.max(1, Number(document.getElementById('tp-save').value) || 20),
+        linkedCatId: document.getElementById('tp-cat').value
+      };
+      if (tipId) {
+        const idx = state.communityTips.findIndex(t => t.id === tipId);
+        if (idx !== -1) state.communityTips[idx] = { ...state.communityTips[idx], ...payload };
+      } else {
+        state.communityTips.unshift({ id: 'tip_' + Date.now(), ...payload, category: 'super', votes: 1, voted: true, author: state.profile.name });
+      }
+      persistState('הטיפ נשמר', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    function deleteTipItem(tipId) {
+      const snap = cloneData(state);
+      state.communityTips = state.communityTips.filter(t => t.id !== tipId);
+      persistState('הטיפ נמחק', snap);
+      closeDrawer();
+      renderMain();
+    }
+
+    // Investing Helpers
+    function toggleInvestStep(stepId) {
+      const list = state.investing.completedSteps || [];
+      state.investing.completedSteps = list.includes(stepId) ? list.filter(x => x !== stepId) : [...list, stepId];
+      persistState('הצעד המעשי עודכן');
+      renderMain();
+    }
+
+    function toggleBiteCard(cardId) {
+      const list = state.investing.completedCards || [];
+      state.investing.completedCards = list.includes(cardId) ? list.filter(x => x !== cardId) : [...list, cardId];
+      persistState('התקדמות הלמידה נשמרה');
+      renderMain();
+    }
+
+    function changeBiteCard(delta) {
+      const len = BITE_CARDS.length;
+      state.investing.activeCardIdx = ((state.investing.activeCardIdx || 0) + delta + len) % len;
+      persistState();
+      renderMain();
+    }
+
+    function updateSim(field, value) {
+      state.investing[field] = Number(value);
+      persistState();
+      renderMain();
+    }
+
+    // Sync Modal & New Transactions
+    function openSyncModal() {
+      openDrawer('חיבור כרטיסים וחשבונות (הדמיה)', `
+        <div class="badge-beta" style="background:var(--indigo-bg);color:var(--indigo-royal);border-color:var(--indigo-border);align-self:flex-start;">הדמיה לבדיקה — ללא חיבור בנקאי אמיתי</div>
+        <p class="text-xs text-muted" style="margin:0;">גישת קריאה בלבד במודל בנקאות פתוחה. לעולם לא נשמרים קוד CVV או סיסמה.</p>
+        ${state.connectedAccounts.map(acc => `
+          <div class="card" style="padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <div style="font-weight:800;font-size:0.875rem;">${escapeHtml(acc.provider)}</div>
+              <div class="text-xs text-muted num">${escapeHtml(acc.type)} • ${escapeHtml(acc.last4)} • ${escapeHtml(acc.lastSync)}</div>
+            </div>
+            <button type="button" class="btn btn-sm ${acc.connected ? 'btn-soft-emerald' : 'btn-secondary'}" onclick="toggleAccountSync('${acc.id}')">${acc.connected ? 'מחובר ✓' : 'חבר'}</button>
+          </div>
+        `).join('')}
+        <button type="button" class="btn btn-emerald" onclick="syncNewTransactionsNow(); closeDrawer();">סנכרן עסקאות חדשות עכשיו</button>
+      `);
+    }
+
+    function toggleAccountSync(accId) {
+      const snap = cloneData(state);
+      const acc = state.connectedAccounts.find(a => a.id === accId);
+      if (!acc) return;
+      acc.connected = !acc.connected;
+      acc.lastSync = acc.connected ? 'לפני רגע' : 'מנותק';
+      persistState(acc.connected ? `${acc.provider} חובר בהצלחה` : `${acc.provider} נותק`, snap);
+      openSyncModal();
+    }
+
+    function syncNewTransactionsNow() {
+      const snap = cloneData(state);
+      const samplePool = [
+        { merchant: 'קפה שכונתי', amount: 16, categoryId: 'cat_food', time: '10:15', source: 'מקס •4821' },
+        { merchant: 'סופרמרקט שכונתי', amount: 74, categoryId: 'cat_grocery', time: '18:05', source: 'כאל •9104' },
+        { merchant: 'אוטובוס עירוני', amount: 12, categoryId: 'cat_transport', time: '08:40', source: 'מקס •4821' }
+      ];
+      const pick = samplePool[state.transactions.length % samplePool.length];
+      state.transactions.unshift({ id: 'tx_sync_' + Date.now(), ...pick, date: '2026-12-14' });
+      state.connectedAccounts.forEach(a => { if (a.connected) a.lastSync = 'לפני רגע'; });
+      persistState(`סונכרנה עסקה חדשה: ${pick.merchant} (${formatILS(pick.amount)})`, snap);
+      renderMain();
+    }
+
+    // Notifications & Thresholds Drawer
+    function openNotificationsDrawer() {
+      const guard = getSavingsGuardStatus();
+      const th = state.profile.alertThresholds;
+      openDrawer('התראות שמירה על החיסכון', `
+        <div class="card" style="padding:12px;background:var(--bg-canvas);">
+          <div style="font-weight:800;font-size:0.875rem;">מצב גג ההוצאות כרגע</div>
+          <div class="text-xs text-muted num" style="margin-top:4px;">הוצאות: ${formatILS(guard.simulatedSpent)} מתוך ${formatILS(guard.ceiling)} (${guard.ratio}%). נשארו ${formatILS(guard.remainingBeforeSavings)} לפני נגיעה בחיסכון.</div>
+        </div>
+        <form onsubmit="saveThresholdsForm(event)" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="grid-3">
+            <div class="field-group">
+              <label for="th-e" class="field-label">תזכורת (%)</label>
+              <input id="th-e" type="number" min="10" max="95" class="input num" value="${th.early}" />
+            </div>
+            <div class="field-group">
+              <label for="th-u" class="field-label">אזהרה (%)</label>
+              <input id="th-u" type="number" min="20" max="100" class="input num" value="${th.urgent}" />
+            </div>
+            <div class="field-group">
+              <label for="th-b" class="field-label">חריגה (%)</label>
+              <input id="th-b" type="number" min="50" max="120" class="input num" value="${th.breach}" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">שמירת ספי התראה</button>
+        </form>
+      `);
+    }
+
+    function saveThresholdsForm(e) {
+      e.preventDefault();
+      const snap = cloneData(state);
+      const early = Math.max(10, Math.min(95, Number(document.getElementById('th-e').value) || 75));
+      const urgent = Math.max(early, Math.min(100, Number(document.getElementById('th-u').value) || 90));
+      const breach = Math.max(urgent, Math.min(120, Number(document.getElementById('th-b').value) || 100));
+      state.profile.alertThresholds = { early, urgent, breach };
+
+      const ceiling = getSafeSpendingCeiling();
+      const eShekels = Math.round((ceiling * early) / 100);
+      const uShekels = Math.round((ceiling * urgent) / 100);
+      persistState(
+        'ספי ההתראה עודכנו',
+        snap,
+        `תזכורת ב-${formatILS(eShekels)} (${early}%) ואזהרה דחופה ב-${formatILS(uShekels)} (${urgent}%) מתוך גג של ${formatILS(ceiling)}.`
+      );
+      closeDrawer();
+      renderMain();
+    }
+
+    // Settings Drawer (Text Size, Onboarding Relaunch, Reset Demo Data)
+    function openSettingsDrawer() {
+      openDrawer('הגדרות ונגישות', `
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="field-group">
+            <span class="field-label">גודל טקסט (רגיל / גדול)</span>
+            <div class="grid-2">
+              <button type="button" class="btn btn-sm ${state.textSize === 'normal' ? 'btn-primary' : 'btn-secondary'}" onclick="setTextSizeMode('normal')">רגיל (16px)</button>
+              <button type="button" class="btn btn-sm ${state.textSize === 'large' ? 'btn-primary' : 'btn-secondary'}" onclick="setTextSizeMode('large')">גדול (18px)</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-soft-indigo" onclick="closeDrawer(); openOnboardingDrawer();">היכרות ראשונה (שאלון פתיחה ב-3 שלבים)</button>
+
+          <button type="button" class="btn btn-danger" onclick="resetDemoData()">איפוס לנתוני דוגמה</button>
+        </div>
+      `);
+    }
+
+    function setTextSizeMode(mode) {
+      state.textSize = mode;
+      persistState(mode === 'large' ? 'גודל הטקסט הוגדל' : 'גודל הטקסט הוחזר לרגיל');
+      openSettingsDrawer();
+    }
+
+    function resetDemoData() {
+      const prev = cloneData(state);
+      state = cloneData(DEFAULT_STATE);
+      persistState('הנתונים אופסו לנתוני דוגמה', prev);
+      closeDrawer();
+      renderMain();
+    }
+
+    // 3-Step Onboarding Drawer
+    function openOnboardingDrawer() {
+      const step = state.onboardingStep || 1;
+      const d = state.onboardingDraft;
+      let body = '';
+
+      if (step === 1) {
+        body = `
+          <div class="badge-beta">שלב 1 מתוך 3 • היכרות ראשונה</div>
+          <div style="font-weight:800;font-size:1rem;">באיזו קבוצת גיל את/ה?</div>
+          <div class="grid-2">
+            ${['18-21', '22-25'].map(ag => `
+              <button type="button" class="btn ${d.ageGroup === ag ? 'btn-indigo' : 'btn-secondary'}" onclick="state.onboardingDraft.ageGroup='${ag}'; openOnboardingDrawer();">${ag}</button>
+            `).join('')}
+          </div>
+          <button type="button" class="btn btn-primary" onclick="state.onboardingStep=2; openOnboardingDrawer();">המשך לשלב 2</button>
+        `;
+      } else if (step === 2) {
+        body = `
+          <div class="badge-beta">שלב 2 מתוך 3 • הרגלי הוצאה</div>
+          <div style="font-weight:800;font-size:1rem;">באיזו תדירות ההוצאות חורגות מהתכנון?</div>
+          <div class="grid-3">
+            ${['כמעט אף פעם', 'לפעמים', 'לעיתים קרובות'].map(fr => `
+              <button type="button" class="btn btn-sm ${d.overspendFreq === fr ? 'btn-indigo' : 'btn-secondary'}" onclick="state.onboardingDraft.overspendFreq='${fr}'; openOnboardingDrawer();">${fr}</button>
+            `).join('')}
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-secondary" onclick="state.onboardingStep=1; openOnboardingDrawer();">חזרה</button>
+            <button type="button" class="btn btn-primary" onclick="state.onboardingStep=3; openOnboardingDrawer();">המשך לשלב 3</button>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="badge-beta">שלב 3 מתוך 3 • מה הכי מבאס בכסף?</div>
+          <div style="font-weight:800;font-size:1rem;">מה הכי תוקע אותך בדרך לחיסכון?</div>
+          ${['קניות רגעיות ומשלוחים', 'לא לדעת כמה באמת מותר להוציא', 'איך להתחיל להשקיע בלי להסתבך'].map(ann => `
+            <button type="button" class="btn btn-sm ${d.mainAnnoyance === ann ? 'btn-indigo' : 'btn-secondary'}" onclick="state.onboardingDraft.mainAnnoyance='${ann}'; openOnboardingDrawer();">${ann}</button>
+          `).join('')}
+          <button type="button" class="btn btn-emerald" onclick="finishOnboarding()">סיום והתאמת התוכנית ✓</button>
+        `;
+      }
+
+      openDrawer('היכרות ראשונה', body);
+    }
+
+    function finishOnboarding() {
+      const snap = cloneData(state);
+      const freq = state.onboardingDraft.overspendFreq;
+      if (freq === 'לעיתים קרובות') {
+        state.profile.alertThresholds = { early: 65, urgent: 80, breach: 100 };
+      } else {
+        state.profile.alertThresholds = { early: 75, urgent: 90, breach: 100 };
+      }
+      state.onboardingStep = 1;
+      const info = buildCeilingToastContent('התוכנית עודכנה לפי ההיכרות');
+      persistState(info.title, snap, info.desc);
+      closeDrawer();
+      renderMain();
+    }
+
+    // Small UI State Toggles
+    function toggleCeilingBreakdown() {
+      state.showCeilingBreakdown = !state.showCeilingBreakdown;
+      persistState();
+      renderMain();
+    }
+
+    function setDemoAlertMode(mode) {
+      state.demoAlertOverride = mode;
+      persistState();
+      renderMain();
+    }
+
+    function dismissRadar(id) {
+      if (!state.dismissedRadarIds.includes(id)) {
+        state.dismissedRadarIds.push(id);
+      }
+      persistState('ההתראה נסגרה');
+      renderMain();
+    }
+
+    /* =====================================================================
+       11. MASTER RENDER & INITIALIZATION
+       ===================================================================== */
+    function renderMain() {
+      applyTextSizeClass();
+      syncHeaderIndicators();
+
+      const mainEl = document.getElementById('main-content');
+      if (!mainEl) return;
+
+      switch (state.activeTab) {
+        case 'impulse':
+          mainEl.innerHTML = renderImpulseTab();
+          break;
+        case 'compare':
+          mainEl.innerHTML = renderCompareTab();
+          break;
+        case 'plan':
+          mainEl.innerHTML = renderPlanTab();
+          break;
+        case 'invest':
+          mainEl.innerHTML = renderInvestTab();
+          break;
+        case 'dashboard':
+        default:
+          mainEl.innerHTML = renderDashboardTab();
+          break;
+      }
+    }
+
+    function initApp() {
+      try {
+        renderMain();
+      } catch (err) {
+        console.error('Render fallback:', err);
+        const mainEl = document.getElementById('main-content');
+        if (mainEl) {
+          mainEl.innerHTML = `<div class="card"><strong>כיס חכם</strong> — נטען מחדש. <button type="button" class="btn btn-primary btn-sm" onclick="resetDemoData()">איפוס נתונים</button></div>`;
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
