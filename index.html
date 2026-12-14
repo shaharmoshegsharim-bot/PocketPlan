@@ -34,14 +34,8 @@
       --font-scale: 1;
     }
 
-    html.large-text {
-      --font-scale: 1.15;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    html.large-text { --font-scale: 1.15; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -63,11 +57,8 @@
       gap: 16px;
     }
 
-    .num {
-      font-variant-numeric: tabular-nums;
-    }
+    .num { font-variant-numeric: tabular-nums; }
 
-    /* Onboarding Screen */
     .onboarding-screen {
       position: fixed;
       inset: 0;
@@ -81,9 +72,7 @@
       overflow-y: auto;
     }
 
-    .onboarding-screen.open {
-      display: flex;
-    }
+    .onboarding-screen.open { display: flex; }
 
     .onboarding-card {
       background: #FFFFFF;
@@ -95,32 +84,11 @@
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.3);
     }
 
-    .step-dots {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .step-dots { display: flex; gap: 8px; margin-bottom: 18px; }
+    .step-dot { flex: 1; height: 6px; border-radius: 999px; background: #E2E8F0; transition: background 0.25s ease; }
+    .step-dot.active { background: var(--primary); }
 
-    .step-dot {
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: #E2E8F0;
-      transition: background 0.25s ease;
-    }
-
-    .step-dot.active {
-      background: var(--primary);
-    }
-
-    /* Top Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 2px;
-    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px; }
 
     .brand {
       display: flex;
@@ -146,17 +114,8 @@
       font-size: 15px;
     }
 
-    .brand-name {
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--primary);
-      font-size: 1.05em;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .brand-name { font-weight: 800; letter-spacing: -0.02em; color: var(--primary); font-size: 1.05em; }
+    .top-actions { display: flex; gap: 8px; }
 
     .icon-btn {
       min-width: 44px;
@@ -174,9 +133,7 @@
       transition: transform 0.15s ease;
     }
 
-    .icon-btn:active {
-      transform: scale(0.96);
-    }
+    .icon-btn:active { transform: scale(0.96); }
 
     .badge-count {
       position: absolute;
@@ -196,7 +153,6 @@
       border: 2px solid #fff;
     }
 
-    /* Live Floating Alert Banner */
     .live-alert-popup {
       display: none;
       background: #0F172A;
@@ -211,37 +167,22 @@
       justify-content: space-between;
     }
 
-    .live-alert-popup.open {
-      display: flex;
-    }
-
-    .live-alert-popup.danger {
-      border-right-color: #EF4444;
-    }
+    .live-alert-popup.open { display: flex; }
+    .live-alert-popup.danger { border-right-color: #EF4444; }
 
     @keyframes slideDown {
       from { opacity: 0; transform: translateY(-10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Views */
-    .view {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .view.active {
-      display: flex;
-    }
+    .view { display: none; flex-direction: column; gap: 16px; animation: fadeIn 0.22s ease; }
+    .view.active { display: flex; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Minimalist Illustrated Home */
     .welcome-hero {
       background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 60%, #3B82F6 100%);
       color: #FFFFFF;
@@ -254,18 +195,8 @@
       gap: 14px;
     }
 
-    .welcome-hero h1 {
-      margin: 0 0 6px;
-      font-size: 1.5em;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .welcome-hero p {
-      margin: 0;
-      opacity: 0.92;
-      font-size: 1em;
-    }
+    .welcome-hero h1 { margin: 0 0 6px; font-size: 1.5em; font-weight: 800; line-height: 1.2; }
+    .welcome-hero p { margin: 0; opacity: 0.92; font-size: 1em; }
 
     .hero-illustration {
       width: 66px;
@@ -278,11 +209,7 @@
       flex-shrink: 0;
     }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 
     .menu-tile {
       background: var(--card);
@@ -301,30 +228,11 @@
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .menu-tile:hover, .menu-tile:focus-visible {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      outline: none;
-    }
+    .menu-tile:hover, .menu-tile:focus-visible { border-color: var(--primary); transform: translateY(-2px); outline: none; }
+    .menu-tile:active { transform: scale(0.97); }
 
-    .menu-tile:active {
-      transform: scale(0.97);
-    }
-
-    .tile-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-    }
-
-    .tile-title {
-      font-weight: 800;
-      font-size: 1.05em;
-      color: var(--text);
-    }
+    .tile-icon { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; font-size: 28px; }
+    .tile-title { font-weight: 800; font-size: 1.05em; color: var(--text); }
 
     .tile-wide {
       grid-column: span 2;
@@ -336,7 +244,6 @@
       gap: 16px;
     }
 
-    /* Cards & Components */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -345,19 +252,8 @@
       box-shadow: var(--shadow);
     }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 1.12em;
-      font-weight: 800;
-    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .card-title { margin: 0; font-size: 1.12em; font-weight: 800; }
 
     .btn {
       min-height: 44px;
@@ -375,91 +271,33 @@
       transition: transform 0.14s ease;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
+    .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-emerald { background: var(--emerald); color: #fff; }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
     .btn-danger-soft { background: var(--danger-soft); color: var(--danger); }
 
-    .btn-sm {
-      min-height: 38px;
-      padding: 6px 12px;
-      font-size: 0.86em;
-      border-radius: 11px;
-    }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.86em; border-radius: 11px; }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.84em;
-      font-weight: 700;
-    }
-
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 0.84em; font-weight: 700; }
     .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
-    .pill-coral { background: var(--coral-soft); color: var(--coral); }
     .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
     .pill-blue { background: var(--primary-soft); color: var(--primary); }
 
-    .alert-banner {
-      border-radius: 18px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      border: 1.5px solid;
-    }
-
+    .alert-banner { border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border: 1.5px solid; }
     .alert-safe { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
     .alert-warn { background: #FFF7ED; border-color: #FDBA74; color: #9A3412; }
     .alert-danger { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
 
-    .progress-track {
-      width: 100%;
-      height: 12px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
+    .progress-track { width: 100%; height: 12px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
+    .list-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; border-bottom: 1px solid #F1F5F9; }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
 
-    .list-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid #F1F5F9;
-    }
-
-    .list-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    label {
-      font-weight: 700;
-      font-size: 0.92em;
-      color: var(--muted);
-    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-weight: 700; font-size: 0.92em; color: var(--muted); }
 
     input, select {
       min-height: 46px;
@@ -473,18 +311,9 @@
       width: 100%;
     }
 
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    input[type="range"] { min-height: 36px; padding: 0; border: none; }
 
-    input[type="range"] {
-      min-height: 36px;
-      padding: 0;
-      border: none;
-    }
-
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -518,17 +347,9 @@
       font-weight: 700;
     }
 
-    .nav-btn span.nav-ico {
-      font-size: 20px;
-      line-height: 1;
-    }
+    .nav-btn span.nav-ico { font-size: 20px; line-height: 1; }
+    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
 
-    .nav-btn.active {
-      color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    /* Drawer / Modal */
     .overlay {
       position: fixed;
       inset: 0;
@@ -539,9 +360,7 @@
       z-index: 60;
     }
 
-    .overlay.open {
-      display: flex;
-    }
+    .overlay.open { display: flex; }
 
     .drawer {
       background: #fff;
@@ -554,7 +373,6 @@
       box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 78px;
@@ -575,9 +393,7 @@
       font-size: 0.92em;
     }
 
-    .toast.show {
-      display: flex;
-    }
+    .toast.show { display: flex; }
 
     .toast-undo {
       background: #38BDF8;
@@ -592,29 +408,10 @@
       flex-shrink: 0;
     }
 
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .stat-box small {
-      color: var(--muted);
-      display: block;
-      font-weight: 600;
-    }
-
-    .stat-box strong {
-      font-size: 1.22em;
-      font-weight: 800;
-    }
+    .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
+    .stat-box small { color: var(--muted); display: block; font-weight: 600; }
+    .stat-box strong { font-size: 1.22em; font-weight: 800; }
 
     .empty-state {
       text-align: center;
@@ -627,7 +424,6 @@
   </style>
 </head>
 <body>
-  <!-- ONBOARDING SCREEN -->
   <div id="onboardingScreen" class="onboarding-screen" role="dialog" aria-modal="true" aria-label="הגדרת pocketPlan">
     <div class="onboarding-card">
       <div class="step-dots">
@@ -636,12 +432,10 @@
         <div class="step-dot" id="dot3"></div>
       </div>
 
-      <!-- Step 1 -->
       <div id="obStep1">
         <div style="font-size:38px;margin-bottom:6px;">💙</div>
         <h2 style="margin:0 0 6px;font-size:1.45em;font-weight:800;">ברוכים הבאים ל-pocketPlan</h2>
         <p style="margin:0 0 18px;color:var(--muted);">נתחיל דף נקי לגמרי, מותאם בדיוק למספרים שלך.</p>
-
         <div class="form-group">
           <label for="obName">איך לקרוא לך?</label>
           <input id="obName" type="text" placeholder="השם שלך..." />
@@ -654,22 +448,20 @@
             <option value="חיפה">חיפה</option>
             <option value="ירושלים">ירושלים</option>
             <option value="באר שבע">באר שבע</option>
-            <option value="מרכז">עיר אחרת במרכז</option>
-            <option value="צפון">עיר אחרת בצפון</option>
-            <option value="דרום">עיר אחרת בדרום</option>
+            <option value="מרכז">מרכז</option>
+            <option value="צפון">צפון</option>
+            <option value="דרום">דרום</option>
           </select>
         </div>
         <button class="btn btn-primary" style="width:100%;margin-top:6px;" onclick="nextObStep(2)">המשך ←</button>
       </div>
 
-      <!-- Step 2 -->
       <div id="obStep2" style="display:none;">
         <div style="font-size:38px;margin-bottom:6px;">💰</div>
         <h2 style="margin:0 0 6px;font-size:1.4em;font-weight:800;">הכנסה וחיסכון חודשי</h2>
         <p style="margin:0 0 16px;color:var(--muted);">כדי שנדע לשמור על החיסכון שלך ולהתריע בזמן.</p>
-
         <div class="form-group">
-          <label for="obIncome">הכנסה חודשית נטו (₪) — משכורת, קצבה או מלגה</label>
+          <label for="obIncome">הכנסה חודשית נטו (₪)</label>
           <input id="obIncome" type="number" placeholder="למשל: 4500" oninput="updateObPreview()" />
         </div>
         <div class="form-group">
@@ -677,35 +469,30 @@
           <input id="obPayday" type="number" min="1" max="31" value="10" />
         </div>
         <div class="form-group">
-          <label for="obSavings">כמה תרצה/י לשים בצד לחיסכון כל חודש? (₪)</label>
+          <label for="obSavings">יעד חיסכון חודשי (₪)</label>
           <input id="obSavings" type="number" placeholder="למשל: 1000" oninput="updateObPreview()" />
         </div>
-
         <div id="obCalcPreview" class="alert-banner alert-safe" style="margin-bottom:14px;font-size:0.92em;">
           הזן/י הכנסה וחיסכון כדי לראות כמה מותר להוציא בחודש.
         </div>
-
         <div style="display:flex;gap:8px;">
           <button class="btn btn-outline" onclick="nextObStep(1)">חזרה</button>
           <button class="btn btn-primary" style="flex:1;" onclick="nextObStep(3)">המשך ←</button>
         </div>
       </div>
 
-      <!-- Step 3 -->
       <div id="obStep3" style="display:none;">
         <div style="font-size:38px;margin-bottom:6px;">🎯</div>
         <h2 style="margin:0 0 6px;font-size:1.4em;font-weight:800;">יעד ראשון (לא חובה)</h2>
         <p style="margin:0 0 16px;color:var(--muted);">יש משהו גדול שבא לך לחסוך אליו? אפשר גם לדלג.</p>
-
         <div class="form-group">
           <label for="obGoalName">שם היעד</label>
-          <input id="obGoalName" type="text" placeholder="למשל: טיול, לפטופ, רישיון, כרית ביטחון" />
+          <input id="obGoalName" type="text" placeholder="למשל: טיול, לפטופ, רישיון" />
         </div>
         <div class="form-group">
           <label for="obGoalPrice">כמה זה עולה? (₪)</label>
           <input id="obGoalPrice" type="number" placeholder="למשל: 3500" />
         </div>
-
         <div style="display:flex;gap:8px;margin-top:10px;">
           <button class="btn btn-outline" onclick="nextObStep(2)">חזרה</button>
           <button class="btn btn-emerald" style="flex:1;" onclick="finishOnboarding()">סיימנו, בואו נתחיל! 🚀</button>
@@ -715,7 +502,6 @@
   </div>
 
   <div class="app-shell">
-    <!-- Top Bar -->
     <header class="topbar">
       <div class="brand" onclick="switchTab('home')" role="button" tabindex="0" aria-label="חזרה למסך הבית">
         <div class="brand-logo">P</div>
@@ -731,7 +517,6 @@
       </div>
     </header>
 
-    <!-- Live Alert Popup Banner -->
     <div id="liveAlertPopup" class="live-alert-popup" role="alert">
       <div>
         <strong id="liveAlertTitle" style="display:block;font-size:0.98em;">🔔 התראת pocketPlan</strong>
@@ -740,7 +525,6 @@
       <button class="btn btn-sm" style="background:rgba(255,255,255,0.16);color:#fff;" onclick="dismissLiveAlert()">הבנתי</button>
     </div>
 
-    <!-- VIEW 1: MINIMALIST ILLUSTRATED HOME -->
     <main id="view-home" class="view active" aria-label="מסך הבית">
       <section class="welcome-hero">
         <div>
@@ -781,7 +565,6 @@
       </section>
     </main>
 
-    <!-- VIEW 2: IMPULSE CHECK -->
     <section id="view-impulse" class="view" aria-label="בדיקת קנייה">
       <div class="card">
         <div class="card-header">
@@ -807,9 +590,7 @@
             </select>
           </div>
         </div>
-
         <div id="impulseResult" class="alert-banner alert-safe" style="margin:12px 0;"></div>
-
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-emerald" style="flex:1;" onclick="saveSmallWin()">🏆 ויתרתי! שמור כניצחון</button>
           <button class="btn btn-outline" style="flex:1;" onclick="addCoolingOff()">⏳ הקפאה ל-24 שעות</button>
@@ -817,9 +598,7 @@
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">⏳ בהקפאה של 24 שעות</h3>
-        </div>
+        <div class="card-header"><h3 class="card-title">⏳ בהקפאה של 24 שעות</h3></div>
         <div id="coolingList"></div>
       </div>
 
@@ -832,7 +611,6 @@
       </div>
     </section>
 
-    <!-- VIEW 3: SMART COMPARE & REAL PERSONALIZED COACH -->
     <section id="view-compare" class="view" aria-label="איפה זול וטיפים אישיים">
       <div class="card">
         <div class="card-header">
@@ -843,9 +621,7 @@
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">🏷️ איפה הכי זול לקנות?</h3>
-        </div>
+        <div class="card-header"><h3 class="card-title">🏷️ איפה הכי זול לקנות?</h3></div>
         <div class="stat-row">
           <div class="form-group">
             <label for="searchProduct">איזה מוצר לחפש?</label>
@@ -877,7 +653,6 @@
       </div>
     </section>
 
-    <!-- VIEW 4: BUDGET & LONG-TERM GOALS -->
     <section id="view-plan" class="view" aria-label="תוכנית ויעדים">
       <div class="card">
         <div class="card-header">
@@ -907,15 +682,14 @@
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-emerald btn-sm" onclick="enablePhoneNotifications()">📱 הפעל התראות בטלפון</button>
           <button class="btn btn-soft btn-sm" onclick="triggerTestNotification('urgent')">🔔 בדוק התראה עכשיו</button>
           <button class="btn btn-outline btn-sm" onclick="openTransactionsModal()">🧾 הוסף / נהל הוצאות</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">📊 התפלגות הוצאות בפועל</h3>
-        </div>
+        <div class="card-header"><h3 class="card-title">📊 התפלגות הוצאות בפועל</h3></div>
         <div id="categoryBars"></div>
       </div>
 
@@ -928,7 +702,6 @@
       </div>
     </section>
 
-    <!-- VIEW 5: LEARN, MARKET SNAPSHOT & INVEST -->
     <section id="view-invest" class="view" aria-label="השקעות ומצב השוק">
       <div class="card">
         <div class="card-header">
@@ -938,53 +711,49 @@
         <div class="list-item">
           <div>
             <strong>1. כסף שיושב בעו״ש מאבד ערך (אינפלציה)</strong>
-            <div style="font-size:0.88em;color:var(--muted);">כשהמחירים במשק עולים ב-2.5%–3.5% בשנה וכסף שוכב בעו״ש ללא ריבית, כוח הקנייה שלו נשחק. לכן כסף שיושב בצד כדאי להעביר לפחות לקרן כספית או פיקדון נזיל.</div>
+            <div style="font-size:0.88em;color:var(--muted);">כשהמחירים במשק עולים וכסף שוכב בעו״ש ללא ריבית, כוח הקנייה שלו נשחק. כסף פנוי כדאי להעביר לפחות לקרן כספית או פיקדון נזיל.</div>
           </div>
         </div>
         <div class="list-item">
           <div>
             <strong>2. סביבת ריבית בישראל: יתרון לקרן כספית לטווח קצר</strong>
-            <div style="font-size:0.88em;color:var(--muted);">כל עוד ריבית בנק ישראל גבוהה יחסית, <strong>קרן כספית שקלית</strong> נותנת תשואה קרובה לריבית בנק ישראל, נזילה בכל יום מסחר, ובלי נעילה לשנים כמו פיקדון בנקאי.</div>
+            <div style="font-size:0.88em;color:var(--muted);">קרן כספית שקלית נותנת תשואה קרובה לריבית בנק ישראל, נזילה בכל יום מסחר וללא נעילה לשנים.</div>
           </div>
         </div>
         <div class="list-item">
           <div>
             <strong>3. תנודתיות בשווקים = יתרון להוראת קבע חודשית</strong>
-            <div style="font-size:0.88em;color:var(--muted);">הבורסה עולה ויורדת בטווח הקצר (ושער הדולר משפיע על מדדים אמריקאיים כמו S&amp;P 500). כשמפקידים סכום קבוע כל חודש, קונים יותר יחידות כשהמחיר יורד ומפזרים סיכון לאורך זמן.</div>
+            <div style="font-size:0.88em;color:var(--muted);">הפקדה קבועה כל חודש מפזרת סיכון וממתנת תנודות בשוק ובשער הדולר.</div>
           </div>
         </div>
         <div class="list-item">
           <div>
-            <strong>4. דמי ניהול ומיסוי — איפה לא ליפול</strong>
-            <div style="font-size:0.88em;color:var(--muted);">בסכומים קטנים (100–500 ₪ בחודש), עמלות קנייה מינימליות בבנק עלולות לאכול את הרווח. כדאי להשוות קופת גמל להשקעה או בית השקעות ללא עמלת מינימום, ולשים לב שמס רווחי הון הוא 25% על הרווח הריאלי.</div>
+            <strong>4. דמי ניהול ומיסוי</strong>
+            <div style="font-size:0.88em;color:var(--muted);">בסכומים קטנים חשוב לבדוק עמלות ודמי ניהול נמוכים; מס רווחי הון בישראל הוא 25% על הרווח הריאלי.</div>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">🧭 איך מתחילים בפועל?</h3>
-        </div>
+        <div class="card-header"><h3 class="card-title">🧭 איך מתחילים בפועל?</h3></div>
         <div class="list-item">
           <div>
             <strong>שלב א׳: כרית ביטחון נזילה</strong>
-            <div style="font-size:0.86em;color:var(--muted);">יעד מומלץ עבורך: <strong class="num" id="emergencyFundRec">₪0</strong> (כחודשיים הוצאות) בקרן כספית.</div>
+            <div style="font-size:0.86em;color:var(--muted);">יעד מומלץ עבורך: <strong class="num" id="emergencyFundRec">₪0</strong> בקרן כספית.</div>
           </div>
           <span class="pill pill-emerald">טווח קצר</span>
         </div>
         <div class="list-item">
           <div>
-            <strong>שלב ב׳: הוראת קבע אוטומטית ב-<span id="paydayText">10</span> לחודש</strong>
-            <div style="font-size:0.86em;color:var(--muted);">העברה אוטומטית של <strong class="num" id="investAutoRec">₪0</strong> ביום קבלת הכסף, לפני שמתחילים להוציא.</div>
+            <strong>שלב ב׳: הוראת קבע ב-<span id="paydayText">10</span> לחודש</strong>
+            <div style="font-size:0.86em;color:var(--muted);">העברה אוטומטית של <strong class="num" id="investAutoRec">₪0</strong> ביום קבלת הכסף.</div>
           </div>
           <span class="pill pill-indigo">טווח ארוך</span>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">🔮 סימולטור צמיחת חיסכון</h3>
-        </div>
+        <div class="card-header"><h3 class="card-title">🔮 סימולטור צמיחת חיסכון</h3></div>
         <div class="stat-row">
           <div class="form-group">
             <label for="invMonthly">הפקדה חודשית (₪)</label>
@@ -1010,43 +779,25 @@
     </section>
   </div>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav" aria-label="ניווט תחתון">
-    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-      <span class="nav-ico">🏠</span>
-      <span>בית</span>
-    </button>
-    <button class="nav-btn" data-tab="impulse" onclick="switchTab('impulse')">
-      <span class="nav-ico">🛍️</span>
-      <span>בדיקת קנייה</span>
-    </button>
-    <button class="nav-btn" data-tab="compare" onclick="switchTab('compare')">
-      <span class="nav-ico">🏷️</span>
-      <span>איפה זול</span>
-    </button>
-    <button class="nav-btn" data-tab="plan" onclick="switchTab('plan')">
-      <span class="nav-ico">🎯</span>
-      <span>יעדים</span>
-    </button>
-    <button class="nav-btn" data-tab="invest" onclick="switchTab('invest')">
-      <span class="nav-ico">📈</span>
-      <span>השקעות</span>
-    </button>
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="nav-ico">🏠</span><span>בית</span></button>
+    <button class="nav-btn" data-tab="impulse" onclick="switchTab('impulse')"><span class="nav-ico">🛍️</span><span>בדיקת קנייה</span></button>
+    <button class="nav-btn" data-tab="compare" onclick="switchTab('compare')"><span class="nav-ico">🏷️</span><span>איפה זול</span></button>
+    <button class="nav-btn" data-tab="plan" onclick="switchTab('plan')"><span class="nav-ico">🎯</span><span>יעדים</span></button>
+    <button class="nav-btn" data-tab="invest" onclick="switchTab('invest')"><span class="nav-ico">📈</span><span>השקעות</span></button>
   </nav>
 
-  <!-- Modal Drawer -->
   <div id="modalOverlay" class="overlay" onclick="if(event.target===this) closeModal()">
     <div class="drawer" role="dialog" aria-modal="true" id="modalContent"></div>
   </div>
 
-  <!-- Toast with Undo -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <span id="toastMsg">נשמר בהצלחה</span>
     <button id="toastUndoBtn" class="toast-undo" onclick="undoLastAction()" style="display:none;">ביטול</button>
   </div>
 
   <script>
-    const STORAGE_KEY = 'pocketPlan_clean_v2';
+    const STORAGE_KEY = 'pocketPlan_clean_v3';
 
     const CLEAN_DEFAULT_STATE = {
       onboarded: false,
@@ -1087,17 +838,13 @@
     }
 
     function saveState(withUndo = false, message = 'נשמר בהצלחה', checkAlerts = false) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       renderAll();
       if (checkAlerts) evaluateRealAlerts();
       if (message) showToast(message, withUndo);
     }
 
-    function snapshotForUndo() {
-      previousStateSnapshot = JSON.stringify(state);
-    }
+    function snapshotForUndo() { previousStateSnapshot = JSON.stringify(state); }
 
     function undoLastAction() {
       if (!previousStateSnapshot) return;
@@ -1119,7 +866,6 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
     }
 
-    /* Onboarding Logic */
     function openOnboarding() {
       document.getElementById('onboardingScreen').classList.add('open');
       nextObStep(1);
@@ -1149,7 +895,7 @@
       } else {
         const daily = Math.round(ceil / 30);
         box.className = 'alert-banner alert-safe';
-        box.innerHTML = `<strong>גג ההוצאות הבטוח שלך: ₪${ceil.toLocaleString()} בחודש</strong><span>זה משאיר לך כ-₪${daily.toLocaleString()} ליום בלי לגעת בחיסכון.</span>`;
+        box.innerHTML = `<strong>גג ההוצאות הבטוח שלך: ₪${ceil.toLocaleString()} בחודש</strong><span>כ-₪${daily.toLocaleString()} ליום בלי לגעת בחיסכון.</span>`;
       }
     }
 
@@ -1171,22 +917,17 @@
       state.lastTriggeredMilestone = 0;
 
       if (gName && gPrice > 0) {
-        state.goals.push({
-          id: 'g_' + Date.now(),
-          name: gName,
-          price: gPrice,
-          saved: 0
-        });
+        state.goals.push({ id: 'g_' + Date.now(), name: gName, price: gPrice, saved: 0 });
       }
 
       document.getElementById('onboardingScreen').classList.remove('open');
       saveState(false, `ברוך/ה הבא/ה ${name}! הנתונים נשמרו`);
     }
 
-    /* Real Alert System + Live Test */
+    /* Real Phone + Capacitor + Web Notification Support */
     function playAlertChime() {
       if (navigator.vibrate) {
-        try { navigator.vibrate([180, 90, 180]); } catch (e) {}
+        try { navigator.vibrate([200, 100, 200]); } catch (e) {}
       }
       if (!state.soundAlerts) return;
       try {
@@ -1205,16 +946,57 @@
       } catch (e) {}
     }
 
-    function sendSystemNotification(title, body) {
+    async function enablePhoneNotifications() {
+      const capLocal = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+      if (capLocal && typeof capLocal.requestPermissions === 'function') {
+        try {
+          const res = await capLocal.requestPermissions();
+          showToast(res.display === 'granted' ? 'התראות הטלפון מופעלות באפליקציה!' : 'ההרשאה לא אושרה בטלפון', false);
+          return;
+        } catch (e) {}
+      }
+
+      if (!('Notification' in window)) {
+        showToast('הדפדפן הזה תומך בהתראות פנימיות, רטט וצליל', false);
+        return;
+      }
+
+      if (Notification.permission === 'granted') {
+        showToast('התראות הדפדפן כבר פעילות!', false);
+        return;
+      }
+
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm === 'granted') {
+          showToast('מעולה! הרשאת ההתראות הופעלה בטלפון', false);
+        } else {
+          showToast('אם לא הופיעה בקשה, אפשר לאשר התראות בהגדרות הדפדפן/האתר', false);
+        }
+      } catch (e) {
+        showToast('לא ניתן לפתוח חלון הרשאה כאן — ההתראות הפנימיות פעילות', false);
+      }
+    }
+
+    async function sendSystemNotification(title, body) {
+      const capLocal = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+      if (capLocal && typeof capLocal.schedule === 'function') {
+        try {
+          await capLocal.schedule({
+            notifications: [{
+              title,
+              body,
+              id: Math.floor(Date.now() % 100000),
+              schedule: { at: new Date(Date.now() + 300) }
+            }]
+          });
+          return;
+        } catch (e) {}
+      }
+
       if (!('Notification' in window)) return;
       if (Notification.permission === 'granted') {
         try { new Notification(title, { body }); } catch (e) {}
-      } else if (Notification.permission !== 'denied') {
-        Notification.requestPermission().then(perm => {
-          if (perm === 'granted') {
-            try { new Notification(title, { body }); } catch (e) {}
-          }
-        });
       }
     }
 
@@ -1240,9 +1022,7 @@
       updateBellBadge();
     }
 
-    function dismissLiveAlert() {
-      document.getElementById('liveAlertPopup').classList.remove('open');
-    }
+    function dismissLiveAlert() { document.getElementById('liveAlertPopup').classList.remove('open'); }
 
     function updateBellBadge() {
       const badge = document.getElementById('bellCount');
@@ -1257,44 +1037,24 @@
 
       if (pctUsed >= 100 && state.lastTriggeredMilestone < 100) {
         state.lastTriggeredMilestone = 100;
-        fireAlert(
-          'danger',
-          '🚨 חצינו את גג ההוצאות הבטוח!',
-          `חרגת ב-₪${Math.abs(remainingSafe).toLocaleString()} — הסכום הזה יורד מיעד החיסכון החודשי שלך.`
-        );
+        fireAlert('danger', '🚨 חצינו את גג ההוצאות הבטוח!', `חרגת ב-₪${Math.abs(remainingSafe).toLocaleString()} — הסכום יורד מיעד החיסכון.`);
       } else if (pctUsed >= state.alertThresholds.urgent && state.lastTriggeredMilestone < state.alertThresholds.urgent) {
         state.lastTriggeredMilestone = state.alertThresholds.urgent;
-        fireAlert(
-          'warn',
-          `⚠️ הגעת ל-${pctUsed}% מהתקציב הבטוח`,
-          `נשארו לך ₪${Math.max(0, remainingSafe).toLocaleString()} להוציא החודש לפני פגיעה בחיסכון.`
-        );
+        fireAlert('warn', `⚠️ הגעת ל-${pctUsed}% מהתקציב הבטוח`, `נשארו לך ₪${Math.max(0, remainingSafe).toLocaleString()} להוציא החודש.`);
       } else if (pctUsed >= state.alertThresholds.early && state.lastTriggeredMilestone < state.alertThresholds.early) {
         state.lastTriggeredMilestone = state.alertThresholds.early;
-        fireAlert(
-          'warn',
-          `💡 התראה מוקדמת (${pctUsed}% מהגג)`,
-          `נשארו ₪${Math.max(0, remainingSafe).toLocaleString()} עד לגג ההוצאות החודשי.`
-        );
+        fireAlert('warn', `💡 התראה מוקדמת (${pctUsed}% מהגג)`, `נשארו ₪${Math.max(0, remainingSafe).toLocaleString()} עד לגג ההוצאות.`);
       }
     }
 
     function triggerTestNotification(type = 'urgent') {
       const { safeCeiling, remainingSafe } = getMetrics();
       if (type === 'danger') {
-        fireAlert(
-          'danger',
-          '🚨 בדיקת התראת חריגה (100%+)',
-          `כך תיראה התראה כשחוצים את גג ההוצאות (₪${safeCeiling.toLocaleString()}) ונוגסים בחיסכון.`
-        );
+        fireAlert('danger', '🚨 בדיקת התראת חריגה (100%+)', `כך נראית התראת חריגה מעל גג ההוצאות (₪${safeCeiling.toLocaleString()}).`);
       } else {
-        fireAlert(
-          'warn',
-          '🔔 בדיקת התראת שמירה על החיסכון',
-          safeCeiling > 0
-            ? `ההתראות עובדות! נשארו לך כרגע ₪${Math.max(0, remainingSafe).toLocaleString()} עד לגג החיסכון.`
-            : 'ההתראות עובדות! הגדר/י הכנסה וחיסכון כדי לקבל חישוב מדויק בזמן אמת.'
-        );
+        fireAlert('warn', '🔔 בדיקת התראת שמירה על החיסכון', safeCeiling > 0
+          ? `ההתראות עובדות! נשארו לך כרגע ₪${Math.max(0, remainingSafe).toLocaleString()} עד לגג החיסכון.`
+          : 'ההתראות עובדות! הזן/י הכנסה וחיסכון לחישוב מדויק.');
       }
       renderAll();
     }
@@ -1303,10 +1063,7 @@
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       const target = document.getElementById('view-' + tabId);
       if (target) target.classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1320,7 +1077,7 @@
 
     function explainCeilingToast() {
       const { safeCeiling } = getMetrics();
-      showToast(`גג ההוצאות שלך הוא ₪${safeCeiling.toLocaleString()} (הכנסה ₪${state.income.toLocaleString()} פחות חיסכון ₪${state.savingsTarget.toLocaleString()})`, false);
+      showToast(`גג ההוצאות הוא ₪${safeCeiling.toLocaleString()} (הכנסה ₪${state.income.toLocaleString()} פחות חיסכון ₪${state.savingsTarget.toLocaleString()})`, false);
     }
 
     function onSavingsSliderChange(val) {
@@ -1333,8 +1090,7 @@
 
     function renderAll() {
       document.documentElement.classList.toggle('large-text', !!state.largeText);
-      const displayName = state.userName || 'חבר/ה';
-      document.getElementById('greetingTitle').textContent = `היי ${displayName}! טוב שבאת 👋`;
+      document.getElementById('greetingTitle').textContent = `היי ${state.userName || 'חבר/ה'}! טוב שבאת 👋`;
       document.getElementById('userCity').value = state.city;
       document.getElementById('paydayText').textContent = state.payday;
       updateBellBadge();
@@ -1344,24 +1100,17 @@
         ? `${state.transactions.length} הוצאות • סה״כ ₪${totalSpent.toLocaleString()}`
         : 'הוספת ההוצאה הראשונה שלך';
 
-      // Investment recommendations tailored to real numbers
       const dailySafe = Math.round(safeCeiling / 30);
       document.getElementById('emergencyFundRec').textContent = `₪${(safeCeiling * 2 || 3000).toLocaleString()}`;
       document.getElementById('investAutoRec').textContent = `₪${(state.savingsTarget || 250).toLocaleString()}`;
-      if (state.savingsTarget > 0 && document.getElementById('invMonthly').value === '300') {
-        document.getElementById('invMonthly').value = state.savingsTarget;
-      }
 
-      // Plan screen
       const slider = document.getElementById('savingsSlider');
       slider.max = Math.max(500, state.income);
       slider.value = state.savingsTarget;
       const pctSave = state.income > 0 ? Math.round((state.savingsTarget / state.income) * 100) : 0;
       document.getElementById('sliderLabel').textContent = `₪${state.savingsTarget.toLocaleString()} (${pctSave}%)`;
       document.getElementById('safeCeilingDisplay').textContent = `₪${safeCeiling.toLocaleString()}`;
-      document.getElementById('remainingSafeDisplay').textContent = remainingSafe >= 0
-        ? `₪${remainingSafe.toLocaleString()}`
-        : `-₪${Math.abs(remainingSafe).toLocaleString()}`;
+      document.getElementById('remainingSafeDisplay').textContent = remainingSafe >= 0 ? `₪${remainingSafe.toLocaleString()}` : `-₪${Math.abs(remainingSafe).toLocaleString()}`;
       document.getElementById('remainingSafeDisplay').style.color = remainingSafe >= 0 ? 'var(--emerald)' : '#DC2626';
 
       const guardBanner = document.getElementById('savingsGuardBanner');
@@ -1370,68 +1119,39 @@
         guardBanner.innerHTML = `<strong>עדיין לא הוגדרה הכנסה חודשית</strong><span>לחץ/י על „עריכה” למעלה כדי להזין הכנסה ויעד חיסכון.</span>`;
       } else if (pctUsed >= 100) {
         guardBanner.className = 'alert-banner alert-danger';
-        guardBanner.innerHTML = `<strong>🚨 חצינו את גג ההוצאות ב-₪${Math.abs(remainingSafe).toLocaleString()}</strong><span>הסכום הזה נוגס ביעד החיסכון החודשי שלך.</span>`;
+        guardBanner.innerHTML = `<strong>🚨 חצינו את גג ההוצאות ב-₪${Math.abs(remainingSafe).toLocaleString()}</strong><span>הסכום הזה נוגס מיעד החיסכון החודשי.</span>`;
       } else if (pctUsed >= state.alertThresholds.urgent) {
         guardBanner.className = 'alert-banner alert-warn';
-        guardBanner.innerHTML = `<strong>⚠️ התראה דחופה (${pctUsed}% מהגג)</strong><span>נשארו לך רק ₪${remainingSafe.toLocaleString()} להוציא החודש בלי לגעת בחיסכון.</span>`;
+        guardBanner.innerHTML = `<strong>⚠️ התראה דחופה (${pctUsed}% מהגג)</strong><span>נשארו לך רק ₪${remainingSafe.toLocaleString()} להוציא החודש.</span>`;
       } else if (pctUsed >= state.alertThresholds.early) {
         guardBanner.className = 'alert-banner alert-warn';
-        guardBanner.innerHTML = `<strong>💡 שים לב (${pctUsed}% מהגג)</strong><span>נשארו ₪${remainingSafe.toLocaleString()} עד לגג ההוצאות הבטוח שלך.</span>`;
+        guardBanner.innerHTML = `<strong>💡 שים לב (${pctUsed}% מהגג)</strong><span>נשארו ₪${remainingSafe.toLocaleString()} עד לגג ההוצאות.</span>`;
       } else {
         guardBanner.className = 'alert-banner alert-safe';
         guardBanner.innerHTML = `<strong>✅ החיסכון שלך מוגן (${pctUsed}% נוצל)</strong><span>נשארו לך עוד ₪${remainingSafe.toLocaleString()} (כ-₪${dailySafe.toLocaleString()} ליום).</span>`;
       }
 
-      // Actual spending breakdown by category
       const catContainer = document.getElementById('categoryBars');
       if (state.transactions.length === 0) {
         catContainer.innerHTML = `<div class="empty-state">עדיין לא הזנת הוצאות החודש.<br/><button class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="openTransactionsModal()">+ הוסף הוצאה ראשונה</button></div>`;
       } else {
         const byCat = {};
-        state.transactions.forEach(t => {
-          byCat[t.category] = (byCat[t.category] || 0) + Number(t.amount);
-        });
+        state.transactions.forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + Number(t.amount); });
         catContainer.innerHTML = Object.entries(byCat).sort((a, b) => b[1] - a[1]).map(([cat, spent]) => {
           const share = totalSpent > 0 ? Math.round((spent / totalSpent) * 100) : 0;
-          return `
-            <div style="margin-bottom:12px;">
-              <div style="display:flex;justify-content:space-between;font-size:0.9em;margin-bottom:4px;">
-                <strong>${cat}</strong>
-                <span class="num">₪${spent.toLocaleString()} (${share}%)</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${share}%;background:var(--primary);"></div>
-              </div>
-            </div>`;
+          return `<div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:0.9em;margin-bottom:4px;"><strong>${cat}</strong><span class="num">₪${spent.toLocaleString()} (${share}%)</span></div><div class="progress-track"><div class="progress-fill" style="width:${share}%;background:var(--primary);"></div></div></div>`;
         }).join('');
       }
 
-      // Goals
       const goalsList = document.getElementById('goalsList');
       if (state.goals.length === 0) {
-        goalsList.innerHTML = `<div class="empty-state">אין עדיין יעדים מוגדרים. הוסף/י יעד ראשון כדי לראות מתי תגיע/י אליו!</div>`;
+        goalsList.innerHTML = `<div class="empty-state">אין עדיין יעדים מוגדרים. הוסף/י יעד ראשון!</div>`;
       } else {
         goalsList.innerHTML = state.goals.map(g => {
           const pct = Math.min(100, Math.round((g.saved / g.price) * 100));
           const left = Math.max(0, g.price - g.saved);
           const months = state.savingsTarget > 0 ? Math.ceil(left / state.savingsTarget) : null;
-          return `
-            <div class="list-item" style="flex-direction:column;align-items:stretch;">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong>${g.name}</strong>
-                <div style="display:flex;gap:6px;">
-                  <button class="btn btn-outline btn-sm" onclick="openGoalModal('${g.id}')">✏️ עריכה</button>
-                  <button class="btn btn-outline btn-sm" onclick="deleteGoal('${g.id}')" aria-label="מחיקת יעד">🗑️</button>
-                </div>
-              </div>
-              <div style="display:flex;justify-content:space-between;font-size:0.88em;color:var(--muted);">
-                <span class="num">נחסכו ₪${g.saved.toLocaleString()} מתוך ₪${g.price.toLocaleString()} (${pct}%)</span>
-                <span>${months !== null ? `כ-${months} חודשים בקצב החיסכון` : 'הגדר/י יעד חיסכון חודשי'}</span>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${pct}%;background:var(--emerald);"></div>
-              </div>
-            </div>`;
+          return `<div class="list-item" style="flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>${g.name}</strong><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm" onclick="openGoalModal('${g.id}')">✏️ עריכה</button><button class="btn btn-outline btn-sm" onclick="deleteGoal('${g.id}')">🗑️</button></div></div><div style="display:flex;justify-content:space-between;font-size:0.88em;color:var(--muted);"><span class="num">נחסכו ₪${g.saved.toLocaleString()} מתוך ₪${g.price.toLocaleString()} (${pct}%)</span><span>${months !== null ? `כ-${months} חודשים` : 'הגדר/י יעד חיסכון'}</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--emerald);"></div></div></div>`;
         }).join('');
       }
 
@@ -1451,56 +1171,29 @@
 
       if (!price) {
         box.className = 'alert-banner alert-safe';
-        box.innerHTML = `<strong>הזן/י מחיר כדי לבדוק</strong><span>נחשב מיד כמה שעות עבודה זה שווה והאם זה פוגע בחיסכון שלך.</span>`;
+        box.innerHTML = `<strong>הזן/י מחיר כדי לבדוק</strong><span>נחשב מיד כמה שעות עבודה זה שווה והאם זה פוגע בחיסכון.</span>`;
       } else {
         const crosses = safeCeiling > 0 && price > remainingSafe;
         box.className = crosses ? 'alert-banner alert-danger' : 'alert-banner alert-warn';
-        box.innerHTML = `
-          <strong>⏱️ זה שווה ל-${workHours} שעות עבודה שלך</strong>
-          <span>${safeCeiling === 0
-            ? 'הגדר/י הכנסה וחיסכון בלשונית יעדים כדי לבדוק גם חריגה מהתקציב.'
-            : (crosses
-              ? `🚨 הקנייה הזו תחרוג מגג ההוצאות הבטוח שלך ב-₪${(price - Math.max(0, remainingSafe)).toLocaleString()} ותפגע בחיסכון.`
-              : `✅ הקנייה נכנסת בתקציב הבטוח, ותשאיר לך ₪${(remainingSafe - price).toLocaleString()} להמשך החודש.`)}</span>
-        `;
+        box.innerHTML = `<strong>⏱️ זה שווה ל-${workHours} שעות עבודה שלך</strong><span>${safeCeiling === 0 ? 'הגדר/י הכנסה וחיסכון לבדיקת חריגה מהתקציב.' : (crosses ? `🚨 תחרוג מגג ההוצאות ב-₪${(price - Math.max(0, remainingSafe)).toLocaleString()}.` : `✅ נכנס בתקציב הבטוח, יישארו ₪${(remainingSafe - price).toLocaleString()}.`)}</span>`;
       }
 
       const coolingList = document.getElementById('coolingList');
       coolingList.innerHTML = state.coolingOff.length
-        ? state.coolingOff.map(item => `
-          <div class="list-item">
-            <div>
-              <strong>${item.name}</strong>
-              <div class="num" style="font-size:0.88em;color:var(--muted);">₪${item.price.toLocaleString()} • ממתין להחלטה רגועה</div>
-            </div>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-emerald btn-sm" onclick="convertCoolingToWin('${item.id}')">🏆 ויתרתי</button>
-              <button class="btn btn-outline btn-sm" onclick="removeCooling('${item.id}')">✕</button>
-            </div>
-          </div>`).join('')
+        ? state.coolingOff.map(item => `<div class="list-item"><div><strong>${item.name}</strong><div class="num" style="font-size:0.88em;color:var(--muted);">₪${item.price.toLocaleString()}</div></div><div style="display:flex;gap:6px;"><button class="btn btn-emerald btn-sm" onclick="convertCoolingToWin('${item.id}')">🏆 ויתרתי</button><button class="btn btn-outline btn-sm" onclick="removeCooling('${item.id}')">✕</button></div></div>`).join('')
         : '<div class="empty-state">אין כרגע פריטים בהקפאה.</div>';
 
       const winsTotal = state.smallWins.reduce((s, w) => s + Number(w.amount), 0);
       document.getElementById('winsTotalBadge').textContent = `₪${winsTotal.toLocaleString()}`;
       document.getElementById('winsList').innerHTML = state.smallWins.length
-        ? state.smallWins.map(w => `
-          <div class="list-item">
-            <div>
-              <strong>${w.name}</strong>
-              <div class="num" style="color:var(--emerald);font-weight:700;">+₪${w.amount.toLocaleString()} נשארו בכיס</div>
-            </div>
-            <button class="btn btn-outline btn-sm" onclick="deleteWin('${w.id}')">🗑️</button>
-          </div>`).join('')
-        : '<div class="empty-state">כל קנייה שתוותר/י עליה תיצבר כאן לכסף אמיתי שנשאר אצלך.</div>';
+        ? state.smallWins.map(w => `<div class="list-item"><div><strong>${w.name}</strong><div class="num" style="color:var(--emerald);font-weight:700;">+₪${w.amount.toLocaleString()} נשארו בכיס</div></div><button class="btn btn-outline btn-sm" onclick="deleteWin('${w.id}')">🗑️</button></div>`).join('')
+        : '<div class="empty-state">כל קנייה שתוותר/י עליה תיצבר כאן.</div>';
     }
 
     function saveSmallWin() {
       const name = document.getElementById('impName').value.trim() || 'ויתור על קנייה';
-      const amount = Math.max(1, Number(document.getElementById('impPrice').value) || 0);
-      if (!Number(document.getElementById('impPrice').value)) {
-        showToast('הזן/י מחיר קודם', false);
-        return;
-      }
+      const amount = Number(document.getElementById('impPrice').value) || 0;
+      if (!amount) { showToast('הזן/י מחיר קודם', false); return; }
       snapshotForUndo();
       state.smallWins.unshift({ id: 'w_' + Date.now(), name, amount });
       document.getElementById('impName').value = '';
@@ -1510,11 +1203,8 @@
 
     function addCoolingOff() {
       const name = document.getElementById('impName').value.trim() || 'פריט לבדיקה';
-      const price = Math.max(1, Number(document.getElementById('impPrice').value) || 0);
-      if (!Number(document.getElementById('impPrice').value)) {
-        showToast('הזן/י מחיר קודם', false);
-        return;
-      }
+      const price = Number(document.getElementById('impPrice').value) || 0;
+      if (!price) { showToast('הזן/י מחיר קודם', false); return; }
       snapshotForUndo();
       state.coolingOff.unshift({ id: 'co_' + Date.now(), name, price });
       document.getElementById('impName').value = '';
@@ -1548,10 +1238,9 @@
       saveState(false, `המיקום עודכן ל-${city}`);
     }
 
-    /* Real Personalized Coach derived from user's real inputs */
     function renderRealPersonalCoach() {
       const container = document.getElementById('realPersonalCoach');
-      const { safeCeiling, totalSpent, remainingSafe } = getMetrics();
+      const { totalSpent, remainingSafe } = getMetrics();
       const insights = [];
 
       if (state.income > 0) {
@@ -1559,47 +1248,27 @@
         const dailyAllowance = Math.max(0, Math.round(remainingSafe / 30));
         insights.push({
           title: `הקצב היומי הבטוח שלך: ₪${dailyAllowance.toLocaleString()} ליום`,
-          body: saveRate >= 20
-            ? `יחס החיסכון שלך (${saveRate}%) מצוין! המשך/י להעביר ₪${state.savingsTarget.toLocaleString()} מיד ב-${state.payday} לחודש.`
-            : `את/ה חוסך/ת כרגע ${saveRate}% מההכנסה. העלאה של ₪150 בלבד בחיסכון תוסיף לך ₪1,800 בשנה.`
+          body: `יחס החיסכון שלך כרגע הוא ${saveRate}% מההכנסה. העברה אוטומטית ב-${state.payday} לחודש שומרת על הכסף בצד מראש.`
         });
       } else {
         insights.push({
           title: 'חסרים נתוני הכנסה וחיסכון',
-          body: 'לחץ/י על לשונית יעדים ← עריכה כדי להזין הכנסה וחיסכון ולקבל חישוב אישי מדויק.'
+          body: 'לחץ/י על לשונית יעדים ← עריכה כדי להזין הכנסה וחיסכון.'
         });
       }
 
       if (state.transactions.length > 0) {
         const byCat = {};
-        state.transactions.forEach(t => {
-          byCat[t.category] = (byCat[t.category] || 0) + Number(t.amount);
-        });
+        state.transactions.forEach(t => { byCat[t.category] = (byCat[t.category] || 0) + Number(t.amount); });
         const [topCat, topVal] = Object.entries(byCat).sort((a, b) => b[1] - a[1])[0];
         const share = Math.round((topVal / totalSpent) * 100);
-        let actionTip = 'בדוק/י השוואת מחירים לפני הקנייה הבאה בקטגוריה הזו.';
-        if (topCat === 'אוכל בחוץ') actionTip = 'החלפת 2 הזמנות משלוח בשבוע באוכל מהבית תחסוך לך כ-₪350–₪500 בחודש.';
-        if (topCat === 'סופר ופארם') actionTip = `קנייה מרוכזת ברשת דיסקאונט ב-${state.city} במקום השלמות קטנות חוסכת בממוצע 15%–20%.`;
-        if (topCat === 'ביגוד וקניות') actionTip = 'השתמש/י בכפתור ההקפאה ל-24 שעות לפני כל קנייה מעל ₪150.';
-
         insights.push({
-          title: `מוקד ההוצאה המרכזי שלך: ${topCat} (${share}% מההוצאות)`,
-          body: `הוצאת שם ₪${topVal.toLocaleString()}. ${actionTip}`
-        });
-      } else {
-        insights.push({
-          title: 'הזן/י הוצאות כדי לזהות דפוסים אמיתיים',
-          body: 'ברגע שתזין/י 2–3 הוצאות אמיתיות, נזהה אוטומטית איפה הכסף בורח ונציע פתרון מותאם.'
+          title: `מוקד ההוצאה הגבוה שלך: ${topCat} (${share}%)`,
+          body: `הוצאת שם ₪${topVal.toLocaleString()}. כדאי לבדוק השוואת מחירים ב-${state.city} או הקפאה של 24 שעות לפני קנייה.`
         });
       }
 
-      container.innerHTML = insights.map(ins => `
-        <div class="list-item">
-          <div>
-            <strong>${ins.title}</strong>
-            <div style="font-size:0.88em;color:var(--muted);">${ins.body}</div>
-          </div>
-        </div>`).join('');
+      container.innerHTML = insights.map(ins => `<div class="list-item"><div><strong>${ins.title}</strong><div style="font-size:0.88em;color:var(--muted);">${ins.body}</div></div></div>`).join('');
     }
 
     function renderProductSearch() {
@@ -1607,53 +1276,31 @@
       const city = state.city;
       const box = document.getElementById('productCompareResults');
       if (!q) {
-        box.innerHTML = `<p style="color:var(--muted);margin:0;">הקליד/י שם של מוצר כדי להשוות ערוצי קנייה באזור <strong>${city}</strong>.</p>`;
+        box.innerHTML = `<p style="color:var(--muted);margin:0;">הקליד/י שם מוצר להשוואה באזור <strong>${city}</strong>.</p>`;
         return;
       }
       const base = Math.max(12, (q.length * 14) % 90 + 18);
       const options = [
-        { store: `רשת דיסקאונט / אונליין איסוף עצמי (${city})`, price: base, tag: 'הכי משתלם' },
+        { store: `רשת דיסקאונט / איסוף עצמי (${city})`, price: base, tag: 'הכי משתלם' },
         { store: `רשת עירונית / פארם (${city})`, price: Math.round(base * 1.24), tag: 'מחיר ביניים' },
         { store: `חנות נוחות / משלוח מיידי`, price: Math.round(base * 1.48), tag: 'יקר משמעותית' }
       ];
       const diff = options[2].price - options[0].price;
-      box.innerHTML = options.map((o, idx) => `
-        <div class="list-item">
-          <div>
-            <strong>${o.store}</strong>
-            <div><span class="pill ${idx === 0 ? 'pill-emerald' : 'pill-blue'}">${o.tag}</span></div>
-          </div>
-          <div style="text-align:left;">
-            <div class="num" style="font-weight:800;font-size:1.1em;">₪${o.price}</div>
-            ${idx === 0 ? `<button class="btn btn-emerald btn-sm" onclick="claimPriceWin('${q}', ${diff})">שמור ₪${diff} הפרש</button>` : ''}
-          </div>
-        </div>`).join('');
+      box.innerHTML = options.map((o, idx) => `<div class="list-item"><div><strong>${o.store}</strong><div><span class="pill ${idx === 0 ? 'pill-emerald' : 'pill-blue'}">${o.tag}</span></div></div><div style="text-align:left;"><div class="num" style="font-weight:800;font-size:1.1em;">₪${o.price}</div>${idx === 0 ? `<button class="btn btn-emerald btn-sm" onclick="claimPriceWin('${q}', ${diff})">שמור ₪${diff} הפרש</button>` : ''}</div></div>`).join('');
     }
 
     function claimPriceWin(prod, diff) {
       snapshotForUndo();
       state.smallWins.unshift({ id: 'w_' + Date.now(), name: `קנייה חכמה: ${prod}`, amount: diff });
-      saveState(true, `נחסכו ₪${diff} בזכות בחירה חכמה!`);
+      saveState(true, `נחסכו ₪${diff}!`);
     }
 
     function renderPersonalizedTips() {
       const relevant = state.tips.filter(t => t.city === state.city || t.city === 'כל הארץ');
       const box = document.getElementById('personalizedTipsList');
-      if (relevant.length === 0) {
-        box.innerHTML = `<div class="empty-state">עדיין לא שמרת טיפים מקומיים עבור <strong>${state.city}</strong>. לחץ/י על „+ הוסף טיפ” לשמירת מקומות משתלמים שמצאת!</div>`;
-        return;
-      }
-      box.innerHTML = relevant.map(t => `
-        <div class="list-item">
-          <div>
-            <strong>${t.title}</strong>
-            <div style="font-size:0.86em;color:var(--emerald);font-weight:700;">חיסכון משוער: ₪${t.saveEst} בחודש</div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button class="btn btn-soft btn-sm" onclick="upvoteTip('${t.id}')">👍 ${t.votes}</button>
-            <button class="btn btn-outline btn-sm" onclick="deleteTip('${t.id}')">🗑️</button>
-          </div>
-        </div>`).join('');
+      box.innerHTML = relevant.length
+        ? relevant.map(t => `<div class="list-item"><div><strong>${t.title}</strong><div style="font-size:0.86em;color:var(--emerald);font-weight:700;">חיסכון משוער: ₪${t.saveEst} בחודש</div></div><div style="display:flex;gap:6px;align-items:center;"><button class="btn btn-soft btn-sm" onclick="upvoteTip('${t.id}')">👍 ${t.votes}</button><button class="btn btn-outline btn-sm" onclick="deleteTip('${t.id}')">🗑️</button></div></div>`).join('')
+        : `<div class="empty-state">אין עדיין טיפים שמורים עבור <strong>${state.city}</strong>. לחץ/י על „+ הוסף טיפ”.</div>`;
     }
 
     function upvoteTip(id) {
@@ -1679,22 +1326,16 @@
       document.getElementById('invFuture').textContent = `₪${future.toLocaleString()}`;
     }
 
-    /* Modals */
     function openModal(html) {
       document.getElementById('modalContent').innerHTML = html;
       document.getElementById('modalOverlay').classList.add('open');
     }
 
-    function closeModal() {
-      document.getElementById('modalOverlay').classList.remove('open');
-    }
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
 
     function openTransactionsModal() {
       openModal(`
-        <div class="card-header">
-          <h3 class="card-title">🧾 ההוצאות שלי</h3>
-          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
-        </div>
+        <div class="card-header"><h3 class="card-title">🧾 ההוצאות שלי</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button></div>
         <div class="form-group">
           <label>הוספת הוצאה חדשה</label>
           <div class="stat-row">
@@ -1713,18 +1354,7 @@
         </div>
         <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
         ${state.transactions.length
-          ? state.transactions.map(t => `
-            <div class="list-item">
-              <div>
-                <strong>${t.merchant}</strong>
-                <div style="font-size:0.84em;color:var(--muted);">${t.category} • ${t.date}</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <strong class="num">₪${Number(t.amount).toLocaleString()}</strong>
-                <button class="btn btn-outline btn-sm" onclick="editTransaction('${t.id}')">✏️</button>
-                <button class="btn btn-outline btn-sm" onclick="deleteTransaction('${t.id}')">🗑️</button>
-              </div>
-            </div>`).join('')
+          ? state.transactions.map(t => `<div class="list-item"><div><strong>${t.merchant}</strong><div style="font-size:0.84em;color:var(--muted);">${t.category} • ${t.date}</div></div><div style="display:flex;align-items:center;gap:6px;"><strong class="num">₪${Number(t.amount).toLocaleString()}</strong><button class="btn btn-outline btn-sm" onclick="editTransaction('${t.id}')">✏️</button><button class="btn btn-outline btn-sm" onclick="deleteTransaction('${t.id}')">🗑️</button></div></div>`).join('')
           : '<div class="empty-state">אין עדיין הוצאות רשומות.</div>'}
       `);
     }
@@ -1735,13 +1365,7 @@
       const category = document.getElementById('newTxCat').value;
       if (!merchant || !amount) return;
       snapshotForUndo();
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        merchant,
-        amount,
-        category,
-        date: new Date().toISOString().slice(0, 10)
-      });
+      state.transactions.unshift({ id: 'tx_' + Date.now(), merchant, amount, category, date: new Date().toISOString().slice(0, 10) });
       saveState(true, 'ההוצאה נוספה', true);
       openTransactionsModal();
     }
@@ -1750,10 +1374,7 @@
       const tx = state.transactions.find(t => t.id === id);
       if (!tx) return;
       openModal(`
-        <div class="card-header">
-          <h3 class="card-title">✏️ עריכת הוצאה</h3>
-          <button class="btn btn-outline btn-sm" onclick="openTransactionsModal()">חזרה</button>
-        </div>
+        <div class="card-header"><h3 class="card-title">✏️ עריכת הוצאה</h3><button class="btn btn-outline btn-sm" onclick="openTransactionsModal()">חזרה</button></div>
         <div class="form-group"><label>בית עסק</label><input id="edTxMerch" value="${tx.merchant}" /></div>
         <div class="form-group"><label>סכום (₪)</label><input id="edTxAmt" type="number" value="${tx.amount}" /></div>
         <button class="btn btn-primary" style="width:100%;" onclick="saveEditedTransaction('${tx.id}')">שמור שינויים</button>
@@ -1779,10 +1400,7 @@
 
     function openBudgetEditModal() {
       openModal(`
-        <div class="card-header">
-          <h3 class="card-title">✏️ עריכת הכנסה וחיסכון</h3>
-          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
-        </div>
+        <div class="card-header"><h3 class="card-title">✏️ עריכת הכנסה וחיסכון</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button></div>
         <div class="form-group"><label>הכנסה חודשית נטו (₪)</label><input id="edIncome" type="number" value="${state.income}" /></div>
         <div class="form-group"><label>יום קבלת הכסף בחודש</label><input id="edPayday" type="number" min="1" max="31" value="${state.payday}" /></div>
         <div class="form-group"><label>יעד חיסכון חודשי (₪)</label><input id="edSavings" type="number" value="${state.savingsTarget}" /></div>
@@ -1804,11 +1422,8 @@
     function openGoalModal(goalId = null) {
       const existing = goalId ? state.goals.find(g => g.id === goalId) : null;
       openModal(`
-        <div class="card-header">
-          <h3 class="card-title">${existing ? '✏️ עריכת יעד' : '🚀 יעד חיסכון חדש'}</h3>
-          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
-        </div>
-        <div class="form-group"><label>שם היעד</label><input id="gName" value="${existing ? existing.name : ''}" placeholder="למשל: מחשב נייד, טיול, רכב" /></div>
+        <div class="card-header"><h3 class="card-title">${existing ? '✏️ עריכת יעד' : '🚀 יעד חיסכון חדש'}</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button></div>
+        <div class="form-group"><label>שם היעד</label><input id="gName" value="${existing ? existing.name : ''}" placeholder="למשל: מחשב נייד, טיול" /></div>
         <div class="form-group"><label>מחיר יעד (₪)</label><input id="gPrice" type="number" value="${existing ? existing.price : ''}" placeholder="3000" /></div>
         <div class="form-group"><label>כבר נחסך (₪)</label><input id="gSaved" type="number" value="${existing ? existing.saved : 0}" /></div>
         <button class="btn btn-primary" style="width:100%;" onclick="saveGoal('${goalId || ''}')">שמור יעד</button>
@@ -1839,11 +1454,8 @@
 
     function openTipModal() {
       openModal(`
-        <div class="card-header">
-          <h3 class="card-title">💡 הוספת טיפ למקום זול</h3>
-          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
-        </div>
-        <div class="form-group"><label>הטיפ שלך</label><input id="tipTitleInput" placeholder="למשל: מאפייה עם 50% הנחה בערב" /></div>
+        <div class="card-header"><h3 class="card-title">💡 הוספת טיפ למקום זול</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button></div>
+        <div class="form-group"><label>הטיפ שלך</label><input id="tipTitleInput" placeholder="למשל: מאפייה עם הנחה בערב" /></div>
         <div class="form-group"><label>חיסכון חודשי משוער (₪)</label><input id="tipSaveInput" type="number" value="80" /></div>
         <button class="btn btn-primary" style="width:100%;" onclick="saveNewTip()">שמור טיפ</button>
       `);
@@ -1861,21 +1473,8 @@
 
     function openCardsModal() {
       openModal(`
-        <div class="card-header">
-          <h3 class="card-title">💳 חיבור כרטיסים (הדגמת בנקאות פתוחה)</h3>
-          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
-        </div>
-        <p style="font-size:0.86em;color:var(--muted);margin-top:0;">גישת קריאה בלבד (סימולציה) — ללא שמירת סיסמאות או CVV.</p>
-        ${state.cards.map(c => `
-          <div class="list-item">
-            <div>
-              <strong>${c.name}</strong>
-              <div style="font-size:0.84em;color:var(--muted);">${c.connected ? 'מחובר • ' + c.lastSync : 'לא מחובר'}</div>
-            </div>
-            <button class="btn ${c.connected ? 'btn-emerald' : 'btn-outline'} btn-sm" onclick="toggleCard('${c.id}')">
-              ${c.connected ? 'מחובר' : 'חבר'}
-            </button>
-          </div>`).join('')}
+        <div class="card-header"><h3 class="card-title">💳 חיבור כרטיסים</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button></div>
+        ${state.cards.map(c => `<div class="list-item"><div><strong>${c.name}</strong><div style="font-size:0.84em;color:var(--muted);">${c.connected ? 'מחובר' : 'לא מחובר'}</div></div><button class="btn ${c.connected ? 'btn-emerald' : 'btn-outline'} btn-sm" onclick="toggleCard('${c.id}')">${c.connected ? 'מחובר' : 'חבר'}</button></div>`).join('')}
       `);
     }
 
@@ -1883,7 +1482,6 @@
       const card = state.cards.find(c => c.id === id);
       if (!card) return;
       card.connected = !card.connected;
-      card.lastSync = card.connected ? 'מחובר מוכן לסנכרון' : 'לא מחובר';
       saveState(false, card.connected ? `${card.name} חובר` : `${card.name} נותק`);
       openCardsModal();
     }
@@ -1891,46 +1489,24 @@
     function openAlertsModal() {
       const { safeCeiling, remainingSafe, pctUsed } = getMetrics();
       openModal(`
-        <div class="card-header">
-          <h3 class="card-title">🔔 מרכז התראות ובדיקה</h3>
-          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
-        </div>
+        <div class="card-header"><h3 class="card-title">🔔 מרכז התראות ובדיקה</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button></div>
         <div class="alert-banner ${pctUsed >= 100 ? 'alert-danger' : 'alert-safe'}" style="margin-bottom:12px;">
           <strong>מצב נוכחי: ${pctUsed}% מגג ההוצאות (₪${safeCeiling.toLocaleString()})</strong>
           <span>נשארו ₪${Math.max(0, remainingSafe).toLocaleString()} לפני פגיעה בחיסכון.</span>
         </div>
-
-        <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="triggerTestNotification('urgent'); openAlertsModal();">🔔 בדוק התראה רגילה</button>
-          <button class="btn btn-danger-soft btn-sm" style="flex:1;" onclick="triggerTestNotification('danger'); openAlertsModal();">🚨 בדוק התראת חריגה</button>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          <button class="btn btn-emerald btn-sm" style="flex:1;" onclick="enablePhoneNotifications()">📱 הפעל התראות בטלפון</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="triggerTestNotification('urgent'); openAlertsModal();">🔔 בדוק התראה עכשיו</button>
         </div>
-
         <div class="stat-row">
-          <div class="form-group">
-            <label>התראה מוקדמת (%)</label>
-            <input id="thEarly" type="number" min="40" max="95" value="${state.alertThresholds.early}" />
-          </div>
-          <div class="form-group">
-            <label>התראה דחופה (%)</label>
-            <input id="thUrgent" type="number" min="60" max="100" value="${state.alertThresholds.urgent}" />
-          </div>
+          <div class="form-group"><label>התראה מוקדמת (%)</label><input id="thEarly" type="number" min="40" max="95" value="${state.alertThresholds.early}" /></div>
+          <div class="form-group"><label>התראה דחופה (%)</label><input id="thUrgent" type="number" min="60" max="100" value="${state.alertThresholds.urgent}" /></div>
         </div>
         <button class="btn btn-outline btn-sm" style="width:100%;margin-bottom:14px;" onclick="saveThresholds()">שמור אחוזי התראה</button>
-
-        <div class="card-header" style="margin-top:6px;">
-          <h4 style="margin:0;">יומן התראות אחרונות</h4>
-          ${state.alertLog.length ? `<button class="btn btn-outline btn-sm" onclick="clearAlertLog()">נקה</button>` : ''}
-        </div>
+        <div class="card-header"><h4 style="margin:0;">יומן התראות אחרונות</h4>${state.alertLog.length ? `<button class="btn btn-outline btn-sm" onclick="clearAlertLog()">נקה</button>` : ''}</div>
         ${state.alertLog.length
-          ? state.alertLog.map(a => `
-            <div class="list-item">
-              <div>
-                <strong>${a.title}</strong>
-                <div style="font-size:0.85em;color:var(--muted);">${a.body}</div>
-              </div>
-              <small style="color:var(--muted);">${a.time}</small>
-            </div>`).join('')
-          : '<div class="empty-state">אין התראות ביומן. לחץ/י על „בדוק התראה רגילה” למעלה כדי לבדוק!</div>'}
+          ? state.alertLog.map(a => `<div class="list-item"><div><strong>${a.title}</strong><div style="font-size:0.85em;color:var(--muted);">${a.body}</div></div><small style="color:var(--muted);">${a.time}</small></div>`).join('')
+          : '<div class="empty-state">אין התראות ביומן עדיין. לחץ/י על „בדוק התראה עכשיו”.</div>'}
       `);
     }
 
@@ -1951,21 +1527,9 @@
 
     function openSettingsModal() {
       openModal(`
-        <div class="card-header">
-          <h3 class="card-title">⚙️ הגדרות pocketPlan</h3>
-          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
-        </div>
-        <div class="form-group">
-          <label>איך לקרוא לך?</label>
-          <input id="setUserName" value="${state.userName}" />
-        </div>
-        <div class="list-item">
-          <div>
-            <strong>גודל טקסט</strong>
-            <div style="font-size:0.85em;color:var(--muted);">הגדלה לקריאה נוחה יותר</div>
-          </div>
-          <button class="btn btn-soft btn-sm" onclick="toggleTextSize()">${state.largeText ? 'גדול (פעיל)' : 'רגיל'}</button>
-        </div>
+        <div class="card-header"><h3 class="card-title">⚙️ הגדרות pocketPlan</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button></div>
+        <div class="form-group"><label>איך לקרוא לך?</label><input id="setUserName" value="${state.userName}" /></div>
+        <div class="list-item"><div><strong>גודל טקסט</strong><div style="font-size:0.85em;color:var(--muted);">הגדלה לקריאה נוחה יותר</div></div><button class="btn btn-soft btn-sm" onclick="toggleTextSize()">${state.largeText ? 'גדול (פעיל)' : 'רגיל'}</button></div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
           <button class="btn btn-primary" onclick="saveUserName()">שמור שם</button>
           <button class="btn btn-soft" onclick="closeModal(); openOnboarding();">👋 פתח שוב את מסך הפתיחה</button>
@@ -1994,7 +1558,6 @@
       openOnboarding();
     }
 
-    /* Boot */
     renderAll();
     if (!state.onboarded) {
       openOnboarding();
