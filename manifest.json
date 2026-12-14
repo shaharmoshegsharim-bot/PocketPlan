@@ -1,0 +1,10 @@
+{
+  "name": "pocketPlan",
+  "short_name": "pocketPlan",
+  "start_url": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "he",
+  "background_color": "#FAF9F6",
+  "theme_color": "#047857"
+}
