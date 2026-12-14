@@ -33,10 +33,11 @@ jobs:
       - name: Initialize Capacitor Android project
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications
           npx cap init "pocketPlan" "com.pocketplan.app" --web-dir=www
           npx cap add android
           npx cap sync android
+
 
       - name: Build Debug APK
         run: |
