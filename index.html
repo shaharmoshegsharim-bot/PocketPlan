@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>pocketPlan — ניהול כסף חכם</title>
+  <meta name="apple-mobile-web-app-title" content="pocketPlan" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-blue-top: #E0EEFF;
+      --bg-blue-mid: #EFF6FF;
+      --bg-ivory: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #DCE6F7;
+      --text: #0F172A;
+      --muted: #475569;
+      --primary: #1D4ED8;
+      --primary-soft: #DBEAFE;
+      --emerald: #047857;
+      --emerald-soft: #D1FAE5;
+      --coral: #C2410C;
+      --coral-soft: #FFEDD5;
+      --indigo: #4338CA;
+      --indigo-soft: #E0E7FF;
+      --shadow: 0 10px 28px rgba(29, 78, 216, 0.08);
+      --radius: 22px;
+      --font-scale: 1;
+    }
+
+    html.large-text {
+      --font-scale: 1.15;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-blue-top) 0%, var(--bg-blue-mid) 36%, var(--bg-ivory) 100%);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 16px 104px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.06);
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      font-size: 1.05em;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 19px;
+      position: relative;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #EF4444;
+      border: 2px solid #fff;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Minimalist Illustrated Home */
+    .welcome-hero {
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 60%, #3B82F6 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      padding: 24px 22px;
+      box-shadow: 0 14px 32px rgba(29, 78, 216, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .welcome-hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.55em;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .welcome-hero p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 1em;
+    }
+
+    .hero-illustration {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      flex-shrink: 0;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .menu-tile {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 16px;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .menu-tile:hover, .menu-tile:focus-visible {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .menu-tile:active {
+      transform: scale(0.97);
+    }
+
+    .tile-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+    }
+
+    .tile-title {
+      font-weight: 800;
+      font-size: 1.05em;
+      color: var(--text);
+    }
+
+    .tile-wide {
+      grid-column: span 2;
+      flex-direction: row;
+      min-height: 82px;
+      justify-content: flex-start;
+      padding: 16px 20px;
+      text-align: right;
+      gap: 16px;
+    }
+
+    /* Cards & Components */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12em;
+      font-weight: 800;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.86em;
+      border-radius: 11px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84em;
+      font-weight: 700;
+    }
+
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-coral { background: var(--coral-soft); color: var(--coral); }
+    .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+
+    .alert-banner {
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1.5px solid;
+    }
+
+    .alert-safe { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+    .alert-warn { background: #FFF7ED; border-color: #FDBA74; color: #9A3412; }
+    .alert-danger { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.92em;
+      color: var(--muted);
+    }
+
+    input, select {
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 1em;
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    input[type="range"] {
+      min-height: 36px;
+      padding: 0;
+      border: none;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      min-height: 54px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      border-radius: 14px;
+      font-size: 0.78em;
+      font-weight: 700;
+    }
+
+    .nav-btn span.nav-ico {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Drawer / Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .drawer {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 26px 26px 0 0;
+      padding: 20px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: calc(100% - 32px);
+      max-width: 488px;
+      background: #0F172A;
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 80;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      font-size: 0.92em;
+    }
+
+    .toast.show {
+      display: flex;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo {
+      background: #38BDF8;
+      color: #0F172A;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      min-height: 36px;
+      flex-shrink: 0;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .stat-box small {
+      color: var(--muted);
+      display: block;
+      font-weight: 600;
+    }
+
+    .stat-box strong {
+      font-size: 1.25em;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand" onclick="switchTab('home')" role="button" tabindex="0" aria-label="חזרה למסך הבית">
+        <div class="brand-logo">P</div>
+        <span class="brand-name">pocketPlan</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" onclick="openCardsModal()" aria-label="חיבור כרטיסים">💳</button>
+        <button class="icon-btn" onclick="openAlertsModal()" aria-label="התראות חיסכון">
+          🔔
+          <span class="badge-dot" id="bellDot"></span>
+        </button>
+        <button class="icon-btn" onclick="openSettingsModal()" aria-label="הגדרות">⚙️</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: MINIMALIST ILLUSTRATED HOME -->
+    <main id="view-home" class="view active" aria-label="מסך הבית">
+      <section class="welcome-hero">
+        <div>
+          <h1 id="greetingTitle">היי! טוב שבאת 👋</h1>
+          <p>לאן ממשיכים מכאן?</p>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">💙</div>
+      </section>
+
+      <section class="menu-grid" aria-label="תפריט ניווט ראשי">
+        <button class="menu-tile" onclick="switchTab('impulse')">
+          <div class="tile-icon" style="background:#FFEDD5;">🛍️</div>
+          <span class="tile-title">בדיקת קנייה</span>
+        </button>
+
+        <button class="menu-tile" onclick="switchTab('compare')">
+          <div class="tile-icon" style="background:#D1FAE5;">🏷️</div>
+          <span class="tile-title">איפה זול</span>
+        </button>
+
+        <button class="menu-tile" onclick="switchTab('plan')">
+          <div class="tile-icon" style="background:#DBEAFE;">🎯</div>
+          <span class="tile-title">תוכנית ויעדים</span>
+        </button>
+
+        <button class="menu-tile" onclick="switchTab('invest')">
+          <div class="tile-icon" style="background:#E0E7FF;">📈</div>
+          <span class="tile-title">השקעות בכיף</span>
+        </button>
+
+        <button class="menu-tile tile-wide" onclick="openTransactionsModal()">
+          <div class="tile-icon" style="background:#F1F5F9;">🧾</div>
+          <div>
+            <div class="tile-title">ההוצאות שלי</div>
+            <div style="font-size:0.86em;color:var(--muted);">צפייה, הוספה ועריכה</div>
+          </div>
+        </button>
+      </section>
+    </main>
+
+    <!-- VIEW 2: IMPULSE CHECK -->
+    <section id="view-impulse" class="view" aria-label="בדיקת קנייה">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🛍️ בדיקת קנייה לפני שמגהצים</h2>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('home')">בית</button>
+        </div>
+        <div class="form-group">
+          <label for="impName">מה בא לך לקנות?</label>
+          <input id="impName" type="text" placeholder="למשל: אוזניות, שמלה, הזמנת אוכל" value="נעלי ספורט" />
+        </div>
+        <div class="stat-row">
+          <div class="form-group">
+            <label for="impPrice">מחיר (₪)</label>
+            <input id="impPrice" type="number" value="420" oninput="renderImpulse()" />
+          </div>
+          <div class="form-group">
+            <label for="impCat">קטגוריה</label>
+            <select id="impCat" onchange="renderImpulse()">
+              <option value="ביגוד וקניות">ביגוד וקניות</option>
+              <option value="אוכל בחוץ">אוכל בחוץ</option>
+              <option value="גאדג׳טים">גאדג׳טים</option>
+              <option value="בילויים">בילויים</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="impFeel">תחושת בטן</label>
+          <select id="impFeel">
+            <option value="צורך אמיתי">צורך אמיתי</option>
+            <option value="פינוק מתוכנן">פינוק מתוכנן</option>
+            <option value="קנייה רגעית">קנייה רגעית</option>
+          </select>
+        </div>
+
+        <div id="impulseResult" class="alert-banner alert-warn" style="margin:12px 0;"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-emerald" style="flex:1;" onclick="saveSmallWin()">🏆 ויתרתי! שמור כניצחון</button>
+          <button class="btn btn-outline" style="flex:1;" onclick="addCoolingOff()">⏳ הקפאה ל-24 שעות</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">⏳ בהקפאה של 24 שעות</h3>
+        </div>
+        <div id="coolingList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🏆 כספת הניצחונות הקטנים</h3>
+          <span class="pill pill-emerald num" id="winsTotalBadge">₪0</span>
+        </div>
+        <div id="winsList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SMART COMPARE -->
+    <section id="view-compare" class="view" aria-label="איפה זול">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🏷️ איפה הכי זול לקנות?</h2>
+          <button class="btn btn-soft btn-sm" onclick="switchTab('home')">בית</button>
+        </div>
+        <div class="stat-row">
+          <div class="form-group">
+            <label for="searchProduct">איזה מוצר לחפש?</label>
+            <input id="searchProduct" type="text" placeholder="חלב, שמפו, אוזניות, אייס קפה..." oninput="renderProductSearch()" />
+          </div>
+          <div class="form-group">
+            <label for="userCity">העיר שלי</label>
+            <select id="userCity" onchange="updateCity(this.value)">
+              <option value="נתניה">נתניה</option>
+              <option value="תל אביב">תל אביב</option>
+              <option value="חיפה">חיפה</option>
+              <option value="ירושלים">ירושלים</option>
+              <option value="באר שבע">באר שבע</option>
+            </select>
+          </div>
+        </div>
+        <div id="productCompareResults"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">✨ טיפים מותאמים להרגלים שלך</h3>
+          <button class="btn btn-primary btn-sm" onclick="openTipModal()">+ הוסף טיפ</button>
+        </div>
+        <div id="personalizedTipsList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: BUDGET & LONG-TERM GOALS -->
+    <section id="view-plan" class="view" aria-label="תוכנית ויעדים">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎯 התקציב החודשי שלי</h2>
+          <button class="btn btn-outline btn-sm" onclick="openBudgetEditModal()">✏️ עריכה</button>
+        </div>
+
+        <div id="savingsGuardBanner" class="alert-banner alert-safe" style="margin-bottom:14px;"></div>
+
+        <div class="stat-row" style="margin-bottom:14px;">
+          <div class="stat-box">
+            <small>מותר להוציא החודש</small>
+            <strong class="num" id="safeCeilingDisplay" style="color:var(--primary);">₪3,900</strong>
+          </div>
+          <div class="stat-box">
+            <small>נשאר עד לגג החיסכון</small>
+            <strong class="num" id="remainingSafeDisplay" style="color:var(--emerald);">₪0</strong>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label for="savingsSlider">יעד חיסכון חודשי: <strong id="sliderLabel" class="num">₪1,300 (25%)</strong></label>
+            <button class="btn btn-soft btn-sm" onclick="explainCeilingToast()">איך זה מחושב?</button>
+          </div>
+          <input id="savingsSlider" type="range" min="200" max="4000" step="50" oninput="onSavingsSliderChange(this.value)" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="simulateAlertDemo()">🧪 בדיקת התראת חריגה</button>
+          <button class="btn btn-soft btn-sm" onclick="openTransactionsModal()">🧾 ניהול הוצאות</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📊 מתוכנן מול בפועל</h3>
+        </div>
+        <div id="categoryBars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🚀 יעדים ורכישות גדולות</h3>
+          <button class="btn btn-primary btn-sm" onclick="openGoalModal()">+ יעד חדש</button>
+        </div>
+        <div id="goalsList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: LEARN & INVEST -->
+    <section id="view-invest" class="view" aria-label="השקעות בכיף">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📈 להתחיל להשקיע ב-15 דקות</h2>
+          <span class="pill pill-indigo">מדריך פרקטי</span>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>1. כרית ביטחון קטנה בצד</strong>
+            <div style="font-size:0.88em;color:var(--muted);">משאירים 2,000–3,000 ₪ נזילים בעו״ש או בקרן כספית לבלת״מים.</div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>2. בוחרים כלי פשוט להפקדה חודשית</strong>
+            <div style="font-size:0.88em;color:var(--muted);">לסכומים קטנים (100–500 ₪ בחודש): קופת גמל להשקעה או מסחר עצמאי באג״ח/מדדים עם דמי ניהול נמוכים.</div>
+          </div>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>3. הוראת קבע ביום המשכורת</strong>
+            <div style="font-size:0.88em;color:var(--muted);">מגדירים העברה אוטומטית ב-<span id="paydayText">10</span> לחודש לפני שמתחילים לבזבז.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🧭 מסלולים שכדאי להכיר</h3>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>קרן כספית שקלית</strong>
+            <div style="font-size:0.86em;color:var(--muted);">לטווח קצר (עד שנה) • סיכון נמוך מאוד • נזילות יומית.</div>
+          </div>
+          <span class="pill pill-emerald">סולידי</span>
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>מדד S&amp;P 500 / מדד עולמי</strong>
+            <div style="font-size:0.86em;color:var(--muted);">לטווח של 5+ שנים • פיזור בין מאות חברות מובילות.</div>
+          </div>
+          <span class="pill pill-indigo">צמיחה</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🔮 סימולטור ״מה היה קורה אם״</h3>
+        </div>
+        <div class="stat-row">
+          <div class="form-group">
+            <label for="invMonthly">הפקדה חודשית (₪)</label>
+            <input id="invMonthly" type="number" value="300" min="50" step="50" oninput="renderInvestSim()" />
+          </div>
+          <div class="form-group">
+            <label for="invYears">שנים: <strong id="invYearsVal">5</strong></label>
+            <input id="invYears" type="range" min="1" max="15" value="5" oninput="renderInvestSim()" />
+          </div>
+        </div>
+        <div class="stat-row" style="margin-top:8px;">
+          <div class="stat-box">
+            <small>סה״כ הפקדת</small>
+            <strong class="num" id="invPrincipal">₪18,000</strong>
+          </div>
+          <div class="stat-box" style="background:var(--indigo-soft);">
+            <small>שווי משוער (7% שנתי)</small>
+            <strong class="num" id="invFuture" style="color:var(--indigo);">₪21,478</strong>
+          </div>
+        </div>
+        <p style="font-size:0.8em;color:var(--muted);margin:10px 0 0;">* סימולציה לימודית בלבד ואינה מהווה ייעוץ השקעות.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="ניווט תחתון">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="nav-ico">🏠</span>
+      <span>בית</span>
+    </button>
+    <button class="nav-btn" data-tab="impulse" onclick="switchTab('impulse')">
+      <span class="nav-ico">🛍️</span>
+      <span>בדיקת קנייה</span>
+    </button>
+    <button class="nav-btn" data-tab="compare" onclick="switchTab('compare')">
+      <span class="nav-ico">🏷️</span>
+      <span>איפה זול</span>
+    </button>
+    <button class="nav-btn" data-tab="plan" onclick="switchTab('plan')">
+      <span class="nav-ico">🎯</span>
+      <span>יעדים</span>
+    </button>
+    <button class="nav-btn" data-tab="invest" onclick="switchTab('invest')">
+      <span class="nav-ico">📈</span>
+      <span>השקעות</span>
+    </button>
+  </nav>
+
+  <!-- Modal Drawer -->
+  <div id="modalOverlay" class="overlay" onclick="if(event.target===this) closeModal()">
+    <div class="drawer" role="dialog" aria-modal="true" id="modalContent"></div>
+  </div>
+
+  <!-- Toast with Undo -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toastMsg">נשמר בהצלחה</span>
+    <button id="toastUndoBtn" class="toast-undo" onclick="undoLastAction()" style="display:none;">ביטול</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pocketPlan_state_v1';
+
+    const DEFAULT_STATE = {
+      userName: 'חבר/ה',
+      city: 'נתניה',
+      income: 5200,
+      payday: 10,
+      savingsTarget: 1300,
+      alertThresholds: { early: 75, urgent: 90 },
+      largeText: false,
+      cards: [
+        { id: 'c1', name: 'כאל (Cal)', last4: '4821', connected: true, lastSync: 'לפני 4 דקות' },
+        { id: 'c2', name: 'מקס (Max)', last4: '9104', connected: true, lastSync: 'לפני 4 דקות' },
+        { id: 'c3', name: 'ישראכרט', last4: '3319', connected: false, lastSync: 'לא מחובר' }
+      ],
+      budgets: {
+        'אוכל בחוץ': 950,
+        'סופר ופארם': 1100,
+        'ביגוד וקניות': 750,
+        'תחבורה ובילויים': 1100
+      },
+      transactions: [
+        { id: 't1', merchant: 'וולט - המבורגר', amount: 89, category: 'אוכל בחוץ', date: '2026-12-13' },
+        { id: 't2', merchant: 'רמי לוי נתניה', amount: 340, category: 'סופר ופארם', date: '2026-12-12' },
+        { id: 't3', merchant: 'ארומה קפה', amount: 24, category: 'אוכל בחוץ', date: '2026-12-11' },
+        { id: 't4', merchant: 'זארה', amount: 260, category: 'ביגוד וקניות', date: '2026-12-10' },
+        { id: 't5', merchant: 'רב-קו חופשי', amount: 225, category: 'תחבורה ובילויים', date: '2026-12-08' }
+      ],
+      goals: [
+        { id: 'g1', name: 'מחשב נייד חדש', price: 4500, saved: 1950, targetDate: '2027-04-01' },
+        { id: 'g2', name: 'טיול קיץ בחו״ל', price: 6500, saved: 1200, targetDate: '2027-08-01' }
+      ],
+      coolingOff: [
+        { id: 'co1', name: 'מכונת קפה קפסולות', price: 390 }
+      ],
+      smallWins: [
+        { id: 'w1', name: 'ביטול הזמנת לילה בוולט', amount: 95 },
+        { id: 'w2', name: 'קפה מהבית במקום בחוץ', amount: 48 }
+      ],
+      tips: [
+        { id: 'tip1', title: 'רמי לוי אזור התעשייה נתניה — סל שבועי זול ב-18%', category: 'סופר ופארם', city: 'נתניה', saveEst: 140, votes: 24 },
+        { id: 'tip2', title: 'קופיקס / קפה ב-10 ₪ ליד התחנה המרכזית', category: 'אוכל בחוץ', city: 'נתניה', saveEst: 110, votes: 19 },
+        { id: 'tip3', title: 'הזמנת מוצרי פארם אונליין עם איסוף עצמי', category: 'סופר ופארם', city: 'כל הארץ', saveEst: 75, votes: 31 }
+      ]
+    };
+
+    let state = loadState();
+    let previousStateSnapshot = null;
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState(withUndo = false, message = 'נשמר בהצלחה') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      renderAll();
+      showToast(message, withUndo);
+    }
+
+    function snapshotForUndo() {
+      previousStateSnapshot = JSON.stringify(state);
+    }
+
+    function undoLastAction() {
+      if (!previousStateSnapshot) return;
+      state = JSON.parse(previousStateSnapshot);
+      previousStateSnapshot = null;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderAll();
+      showToast('הפעולה בוטלה', false);
+    }
+
+    function showToast(msg, allowUndo = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      const undoBtn = document.getElementById('toastUndoBtn');
+      toastMsg.textContent = msg;
+      undoBtn.style.display = allowUndo ? 'inline-block' : 'none';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById('view-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getMetrics() {
+      const safeCeiling = Math.max(0, state.income - state.savingsTarget);
+      const totalSpent = state.transactions.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+      const remainingSafe = safeCeiling - totalSpent;
+      const pctUsed = safeCeiling > 0 ? Math.round((totalSpent / safeCeiling) * 100) : 100;
+      return { safeCeiling, totalSpent, remainingSafe, pctUsed };
+    }
+
+    function explainCeilingToast() {
+      const { safeCeiling } = getMetrics();
+      showToast(`גג ההוצאות שלך הוא ₪${safeCeiling.toLocaleString()} (הכנסה ₪${state.income.toLocaleString()} פחות יעד חיסכון ₪${state.savingsTarget.toLocaleString()})`, false);
+    }
+
+    function onSavingsSliderChange(val) {
+      snapshotForUndo();
+      state.savingsTarget = Number(val);
+      const { safeCeiling } = getMetrics();
+      saveState(true, `עודכן! יעד חיסכון ₪${state.savingsTarget.toLocaleString()} ← מותר להוציא עד ₪${safeCeiling.toLocaleString()}`);
+    }
+
+    function simulateAlertDemo() {
+      const { safeCeiling, totalSpent } = getMetrics();
+      const targetDemoSpend = Math.round(safeCeiling * 0.92);
+      const diff = Math.max(120, targetDemoSpend - totalSpent);
+      snapshotForUndo();
+      state.transactions.unshift({
+        id: 'demo_' + Date.now(),
+        merchant: 'בדיקת התראה (הוצאה לדוגמה)',
+        amount: diff,
+        category: 'ביגוד וקניות',
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState(true, 'הוספה הוצאת בדיקה כדי להראות התראת שמירה על החיסכון');
+    }
+
+    function renderAll() {
+      document.documentElement.classList.toggle('large-text', !!state.largeText);
+      document.getElementById('greetingTitle').textContent = `היי ${state.userName}! טוב שבאת 👋`;
+      document.getElementById('userCity').value = state.city;
+      document.getElementById('paydayText').textContent = state.payday;
+
+      const { safeCeiling, totalSpent, remainingSafe, pctUsed } = getMetrics();
+
+      // Bell dot visibility
+      const bellDot = document.getElementById('bellDot');
+      bellDot.style.display = pctUsed >= state.alertThresholds.early ? 'block' : 'none';
+
+      // Plan screen
+      const slider = document.getElementById('savingsSlider');
+      slider.max = Math.max(500, state.income - 200);
+      slider.value = state.savingsTarget;
+      const pctSave = state.income > 0 ? Math.round((state.savingsTarget / state.income) * 100) : 0;
+      document.getElementById('sliderLabel').textContent = `₪${state.savingsTarget.toLocaleString()} (${pctSave}%)`;
+      document.getElementById('safeCeilingDisplay').textContent = `₪${safeCeiling.toLocaleString()}`;
+      document.getElementById('remainingSafeDisplay').textContent = remainingSafe >= 0
+        ? `₪${remainingSafe.toLocaleString()}`
+        : `-₪${Math.abs(remainingSafe).toLocaleString()}`;
+      document.getElementById('remainingSafeDisplay').style.color = remainingSafe >= 0 ? 'var(--emerald)' : '#DC2626';
+
+      const guardBanner = document.getElementById('savingsGuardBanner');
+      if (pctUsed >= 100) {
+        guardBanner.className = 'alert-banner alert-danger';
+        guardBanner.innerHTML = `<strong>🚨 חצינו את גג ההוצאות ב-₪${Math.abs(remainingSafe).toLocaleString()}</strong><span>הסכום הזה נוגס ביעד החיסכון החודשי שלך. אפשר לעדכן תקציב או לעצור קניות לא דחופות.</span>`;
+      } else if (pctUsed >= state.alertThresholds.urgent) {
+        guardBanner.className = 'alert-banner alert-warn';
+        guardBanner.innerHTML = `<strong>⚠️ התראה דחופה (${pctUsed}% מהגג)</strong><span>נשארו לך רק ₪${remainingSafe.toLocaleString()} להוציא החודש בלי לגעת בחיסכון.</span>`;
+      } else if (pctUsed >= state.alertThresholds.early) {
+        guardBanner.className = 'alert-banner alert-warn';
+        guardBanner.innerHTML = `<strong>💡 שים לב (${pctUsed}% מהגג)</strong><span>נשארו ₪${remainingSafe.toLocaleString()} עד לגג ההוצאות הבטוח שלך.</span>`;
+      } else {
+        guardBanner.className = 'alert-banner alert-safe';
+        guardBanner.innerHTML = `<strong>✅ החיסכון שלך מוגן (${pctUsed}% נוצל)</strong><span>נשארו לך עוד ₪${remainingSafe.toLocaleString()} להוצאה חופשית החודש.</span>`;
+      }
+
+      // Category bars
+      const catContainer = document.getElementById('categoryBars');
+      catContainer.innerHTML = Object.entries(state.budgets).map(([cat, cap]) => {
+        const spent = state.transactions.filter(t => t.category === cat).reduce((s, t) => s + Number(t.amount), 0);
+        const pct = cap > 0 ? Math.min(100, Math.round((spent / cap) * 100)) : 0;
+        const color = spent > cap ? '#DC2626' : (pct > 80 ? '#EA580C' : '#1D4ED8');
+        return `
+          <div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.9em;margin-bottom:4px;">
+              <strong>${cat}</strong>
+              <span class="num">₪${spent.toLocaleString()} / ₪${cap.toLocaleString()}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;background:${color};"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Goals
+      const goalsList = document.getElementById('goalsList');
+      goalsList.innerHTML = state.goals.map(g => {
+        const pct = Math.min(100, Math.round((g.saved / g.price) * 100));
+        const left = Math.max(0, g.price - g.saved);
+        const months = state.savingsTarget > 0 ? Math.ceil(left / state.savingsTarget) : '—';
+        return `
+          <div class="list-item" style="flex-direction:column;align-items:stretch;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${g.name}</strong>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-outline btn-sm" onclick="openGoalModal('${g.id}')">✏️ עריכה</button>
+                <button class="btn btn-outline btn-sm" onclick="deleteGoal('${g.id}')" aria-label="מחיקת יעד">🗑️</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.88em;color:var(--muted);">
+              <span class="num">נחסכו ₪${g.saved.toLocaleString()} מתוך ₪${g.price.toLocaleString()} (${pct}%)</span>
+              <span>כ-${months} חודשים בקצב הנוכחי</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;background:var(--emerald);"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      renderImpulse();
+      renderProductSearch();
+      renderPersonalizedTips();
+      renderInvestSim();
+    }
+
+    function renderImpulse() {
+      const price = Math.max(0, Number(document.getElementById('impPrice').value) || 0);
+      const hourlyRate = Math.max(32, Math.round(state.income / 160));
+      const workHours = (price / hourlyRate).toFixed(1);
+      const { remainingSafe } = getMetrics();
+      const crosses = price > remainingSafe;
+
+      const box = document.getElementById('impulseResult');
+      box.className = crosses ? 'alert-banner alert-danger' : 'alert-banner alert-warn';
+      box.innerHTML = `
+        <strong>⏱️ זה שווה ל-${workHours} שעות עבודה שלך</strong>
+        <span>${crosses
+          ? `🚨 הקנייה הזו תחרוג מגג ההוצאות הבטוח שלך ב-₪${(price - Math.max(0, remainingSafe)).toLocaleString()} ותפגע בחיסכון.`
+          : `✅ הקנייה נכנסת בתקציב הבטוח, ותשאיר לך ₪${(remainingSafe - price).toLocaleString()} להמשך החודש.`}</span>
+      `;
+
+      const coolingList = document.getElementById('coolingList');
+      coolingList.innerHTML = state.coolingOff.length
+        ? state.coolingOff.map(item => `
+          <div class="list-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div class="num" style="font-size:0.88em;color:var(--muted);">₪${item.price.toLocaleString()} • ממתין להחלטה רגועה</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-emerald btn-sm" onclick="convertCoolingToWin('${item.id}')">🏆 ויתרתי</button>
+              <button class="btn btn-outline btn-sm" onclick="removeCooling('${item.id}')">✕</button>
+            </div>
+          </div>`).join('')
+        : '<p style="color:var(--muted);margin:0;">אין כרגע פריטים בהקפאה.</p>';
+
+      const winsTotal = state.smallWins.reduce((s, w) => s + Number(w.amount), 0);
+      document.getElementById('winsTotalBadge').textContent = `₪${winsTotal.toLocaleString()}`;
+      document.getElementById('winsList').innerHTML = state.smallWins.map(w => `
+        <div class="list-item">
+          <div>
+            <strong>${w.name}</strong>
+            <div class="num" style="color:var(--emerald);font-weight:700;">+₪${w.amount.toLocaleString()} נשארו בכיס</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="deleteWin('${w.id}')">🗑️</button>
+        </div>`).join('');
+    }
+
+    function saveSmallWin() {
+      const name = document.getElementById('impName').value.trim() || 'ויתור על קנייה';
+      const amount = Math.max(1, Number(document.getElementById('impPrice').value) || 0);
+      snapshotForUndo();
+      state.smallWins.unshift({ id: 'w_' + Date.now(), name, amount });
+      saveState(true, `אלופ/ה! ₪${amount} נוספו לכספת הניצחונות`);
+    }
+
+    function addCoolingOff() {
+      const name = document.getElementById('impName').value.trim() || 'פריט לבדיקה';
+      const price = Math.max(1, Number(document.getElementById('impPrice').value) || 0);
+      snapshotForUndo();
+      state.coolingOff.unshift({ id: 'co_' + Date.now(), name, price });
+      saveState(true, 'הפריט הוכנס להקפאה של 24 שעות');
+    }
+
+    function convertCoolingToWin(id) {
+      const item = state.coolingOff.find(x => x.id === id);
+      if (!item) return;
+      snapshotForUndo();
+      state.coolingOff = state.coolingOff.filter(x => x.id !== id);
+      state.smallWins.unshift({ id: 'w_' + Date.now(), name: item.name, amount: item.price });
+      saveState(true, `ניצחון! חסכת ₪${item.price}`);
+    }
+
+    function removeCooling(id) {
+      snapshotForUndo();
+      state.coolingOff = state.coolingOff.filter(x => x.id !== id);
+      saveState(true, 'הוסר מרשימת ההקפאה');
+    }
+
+    function deleteWin(id) {
+      snapshotForUndo();
+      state.smallWins = state.smallWins.filter(x => x.id !== id);
+      saveState(true, 'הניצחון הוסר');
+    }
+
+    function updateCity(city) {
+      state.city = city;
+      saveState(false, `המיקום עודכן ל-${city}`);
+    }
+
+    function renderProductSearch() {
+      const q = document.getElementById('searchProduct').value.trim();
+      const city = state.city;
+      const box = document.getElementById('productCompareResults');
+      if (!q) {
+        box.innerHTML = `<p style="color:var(--muted);margin:0;">הקליד/י שם של מוצר כדי להשוות מחירים באזור <strong>${city}</strong>.</p>`;
+        return;
+      }
+      const base = Math.max(12, (q.length * 14) % 90 + 18);
+      const options = [
+        { store: `רמי לוי / אושר עד (${city})`, price: base, tag: 'הכי זול באזור' },
+        { store: `סופר-פארם / רשת עירונית (${city})`, price: Math.round(base * 1.24), tag: 'נוח וקרוב' },
+        { store: `פיצוצייה / משלוח מהיר`, price: Math.round(base * 1.48), tag: 'יקר משמעותית' }
+      ];
+      const diff = options[2].price - options[0].price;
+      box.innerHTML = options.map((o, idx) => `
+        <div class="list-item">
+          <div>
+            <strong>${o.store}</strong>
+            <div><span class="pill ${idx === 0 ? 'pill-emerald' : 'pill-blue'}">${o.tag}</span></div>
+          </div>
+          <div style="text-align:left;">
+            <div class="num" style="font-weight:800;font-size:1.1em;">₪${o.price}</div>
+            ${idx === 0 ? `<button class="btn btn-emerald btn-sm" onclick="claimPriceWin('${q}', ${diff})">שמור ₪${diff} הפרש</button>` : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    function claimPriceWin(prod, diff) {
+      snapshotForUndo();
+      state.smallWins.unshift({ id: 'w_' + Date.now(), name: `קנייה חכמה: ${prod}`, amount: diff });
+      saveState(true, `נחסכו ₪${diff} בזכות השוואת מחירים!`);
+    }
+
+    function renderPersonalizedTips() {
+      const totalsByCat = {};
+      state.transactions.forEach(t => {
+        totalsByCat[t.category] = (totalsByCat[t.category] || 0) + Number(t.amount);
+      });
+      const topCat = Object.entries(totalsByCat).sort((a, b) => b[1] - a[1])[0]?.[0] || 'אוכל בחוץ';
+
+      const relevant = state.tips.filter(t => t.city === state.city || t.city === 'כל הארץ');
+      document.getElementById('personalizedTipsList').innerHTML = `
+        <div class="pill pill-blue" style="margin-bottom:10px;">מותאם להוצאה הגבוהה שלך: ${topCat} • ${state.city}</div>
+        ${relevant.map(t => `
+          <div class="list-item">
+            <div>
+              <strong>${t.title}</strong>
+              <div style="font-size:0.86em;color:var(--emerald);font-weight:700;">חיסכון משוער: ₪${t.saveEst} בחודש</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn btn-soft btn-sm" onclick="upvoteTip('${t.id}')">👍 ${t.votes}</button>
+              <button class="btn btn-outline btn-sm" onclick="deleteTip('${t.id}')">🗑️</button>
+            </div>
+          </div>`).join('')}
+      `;
+    }
+
+    function upvoteTip(id) {
+      const tip = state.tips.find(t => t.id === id);
+      if (tip) { tip.votes += 1; saveState(false, 'תודה על הדירוג!'); }
+    }
+
+    function deleteTip(id) {
+      snapshotForUndo();
+      state.tips = state.tips.filter(t => t.id !== id);
+      saveState(true, 'הטיפ נמחק');
+    }
+
+    function renderInvestSim() {
+      const monthly = Math.max(0, Number(document.getElementById('invMonthly').value) || 0);
+      const years = Number(document.getElementById('invYears').value) || 5;
+      document.getElementById('invYearsVal').textContent = years;
+      const r = 0.07 / 12;
+      const n = years * 12;
+      const principal = monthly * n;
+      const future = Math.round(monthly * ((Math.pow(1 + r, n) - 1) / r));
+      document.getElementById('invPrincipal').textContent = `₪${principal.toLocaleString()}`;
+      document.getElementById('invFuture').textContent = `₪${future.toLocaleString()}`;
+    }
+
+    /* Modals */
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+
+    function openTransactionsModal() {
+      openModal(`
+        <div class="card-header">
+          <h3 class="card-title">🧾 ההוצאות שלי</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
+        </div>
+        <div class="form-group">
+          <label>הוספת הוצאה חדשה</label>
+          <div class="stat-row">
+            <input id="newTxMerch" type="text" placeholder="שם בית עסק" />
+            <input id="newTxAmt" type="number" placeholder="סכום (₪)" />
+          </div>
+          <div class="stat-row" style="margin-top:8px;">
+            <select id="newTxCat">
+              <option value="אוכל בחוץ">אוכל בחוץ</option>
+              <option value="סופר ופארם">סופר ופארם</option>
+              <option value="ביגוד וקניות">ביגוד וקניות</option>
+              <option value="תחבורה ובילויים">תחבורה ובילויים</option>
+            </select>
+            <button class="btn btn-primary" onclick="addTransaction()">+ הוסף</button>
+          </div>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+        ${state.transactions.map(t => `
+          <div class="list-item">
+            <div>
+              <strong>${t.merchant}</strong>
+              <div style="font-size:0.84em;color:var(--muted);">${t.category} • ${t.date}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong class="num">₪${Number(t.amount).toLocaleString()}</strong>
+              <button class="btn btn-outline btn-sm" onclick="editTransaction('${t.id}')">✏️</button>
+              <button class="btn btn-outline btn-sm" onclick="deleteTransaction('${t.id}')">🗑️</button>
+            </div>
+          </div>`).join('')}
+      `);
+    }
+
+    function addTransaction() {
+      const merchant = document.getElementById('newTxMerch').value.trim();
+      const amount = Number(document.getElementById('newTxAmt').value);
+      const category = document.getElementById('newTxCat').value;
+      if (!merchant || !amount) return;
+      snapshotForUndo();
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(),
+        merchant,
+        amount,
+        category,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveState(true, 'ההוצאה נוספה');
+      openTransactionsModal();
+    }
+
+    function editTransaction(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      openModal(`
+        <div class="card-header">
+          <h3 class="card-title">✏️ עריכת הוצאה</h3>
+          <button class="btn btn-outline btn-sm" onclick="openTransactionsModal()">חזרה</button>
+        </div>
+        <div class="form-group"><label>בית עסק</label><input id="edTxMerch" value="${tx.merchant}" /></div>
+        <div class="form-group"><label>סכום (₪)</label><input id="edTxAmt" type="number" value="${tx.amount}" /></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="saveEditedTransaction('${tx.id}')">שמור שינויים</button>
+      `);
+    }
+
+    function saveEditedTransaction(id) {
+      const tx = state.transactions.find(t => t.id === id);
+      if (!tx) return;
+      snapshotForUndo();
+      tx.merchant = document.getElementById('edTxMerch').value.trim() || tx.merchant;
+      tx.amount = Number(document.getElementById('edTxAmt').value) || tx.amount;
+      saveState(true, 'העסקה עודכנה');
+      openTransactionsModal();
+    }
+
+    function deleteTransaction(id) {
+      snapshotForUndo();
+      state.transactions = state.transactions.filter(t => t.id !== id);
+      saveState(true, 'העסקה נמחקה');
+      openTransactionsModal();
+    }
+
+    function openBudgetEditModal() {
+      openModal(`
+        <div class="card-header">
+          <h3 class="card-title">✏️ עריכת הכנסה וחיסכון</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
+        </div>
+        <div class="form-group"><label>הכנסה חודשית נטו (₪)</label><input id="edIncome" type="number" value="${state.income}" /></div>
+        <div class="form-group"><label>יום משכורת בחודש</label><input id="edPayday" type="number" min="1" max="31" value="${state.payday}" /></div>
+        <div class="form-group"><label>יעד חיסכון חודשי (₪)</label><input id="edSavings" type="number" value="${state.savingsTarget}" /></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="saveBudgetEdit()">שמור</button>
+      `);
+    }
+
+    function saveBudgetEdit() {
+      snapshotForUndo();
+      state.income = Math.max(500, Number(document.getElementById('edIncome').value) || state.income);
+      state.payday = Math.min(31, Math.max(1, Number(document.getElementById('edPayday').value) || state.payday));
+      state.savingsTarget = Math.max(0, Number(document.getElementById('edSavings').value) || 0);
+      const { safeCeiling } = getMetrics();
+      closeModal();
+      saveState(true, `עודכן! גג ההוצאות החדש הוא ₪${safeCeiling.toLocaleString()}`);
+    }
+
+    function openGoalModal(goalId = null) {
+      const existing = goalId ? state.goals.find(g => g.id === goalId) : null;
+      openModal(`
+        <div class="card-header">
+          <h3 class="card-title">${existing ? '✏️ עריכת יעד' : '🚀 יעד חיסכון חדש'}</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
+        </div>
+        <div class="form-group"><label>שם היעד</label><input id="gName" value="${existing ? existing.name : ''}" placeholder="למשל: רכב ראשון" /></div>
+        <div class="form-group"><label>מחיר יעד (₪)</label><input id="gPrice" type="number" value="${existing ? existing.price : 3000}" /></div>
+        <div class="form-group"><label>כבר נחסך (₪)</label><input id="gSaved" type="number" value="${existing ? existing.saved : 0}" /></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="saveGoal('${goalId || ''}')">שמור יעד</button>
+      `);
+    }
+
+    function saveGoal(goalId) {
+      const name = document.getElementById('gName').value.trim();
+      const price = Math.max(100, Number(document.getElementById('gPrice').value) || 1000);
+      const saved = Math.max(0, Number(document.getElementById('gSaved').value) || 0);
+      if (!name) return;
+      snapshotForUndo();
+      if (goalId) {
+        const g = state.goals.find(x => x.id === goalId);
+        if (g) { g.name = name; g.price = price; g.saved = saved; }
+      } else {
+        state.goals.push({ id: 'g_' + Date.now(), name, price, saved, targetDate: '2027-06-01' });
+      }
+      closeModal();
+      saveState(true, 'היעד נשמר');
+    }
+
+    function deleteGoal(id) {
+      snapshotForUndo();
+      state.goals = state.goals.filter(g => g.id !== id);
+      saveState(true, 'היעד נמחק');
+    }
+
+    function openTipModal() {
+      openModal(`
+        <div class="card-header">
+          <h3 class="card-title">💡 הוספת טיפ למקום זול</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
+        </div>
+        <div class="form-group"><label>הטיפ שלך</label><input id="tipTitleInput" placeholder="למשל: מאפייה עם 50% הנחה בערב" /></div>
+        <div class="form-group"><label>חיסכון חודשי משוער (₪)</label><input id="tipSaveInput" type="number" value="80" /></div>
+        <button class="btn btn-primary" style="width:100%;" onclick="saveNewTip()">פרסם טיפ</button>
+      `);
+    }
+
+    function saveNewTip() {
+      const title = document.getElementById('tipTitleInput').value.trim();
+      const saveEst = Math.max(10, Number(document.getElementById('tipSaveInput').value) || 50);
+      if (!title) return;
+      snapshotForUndo();
+      state.tips.unshift({ id: 'tip_' + Date.now(), title, category: 'סופר ופארם', city: state.city, saveEst, votes: 1 });
+      closeModal();
+      saveState(true, 'הטיפ נוסף לרשימה');
+    }
+
+    function openCardsModal() {
+      openModal(`
+        <div class="card-header">
+          <h3 class="card-title">💳 חיבור כרטיסים (הדגמת בנקאות פתוחה)</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
+        </div>
+        <p style="font-size:0.86em;color:var(--muted);margin-top:0;">גישת קריאה בלבד (סימולציה) — ללא שמירת סיסמאות או CVV.</p>
+        ${state.cards.map(c => `
+          <div class="list-item">
+            <div>
+              <strong>${c.name} •••• ${c.last4}</strong>
+              <div style="font-size:0.84em;color:var(--muted);">${c.connected ? 'מחובר • ' + c.lastSync : 'לא מחובר'}</div>
+            </div>
+            <button class="btn ${c.connected ? 'btn-emerald' : 'btn-outline'} btn-sm" onclick="toggleCard('${c.id}')">
+              ${c.connected ? 'מחובר' : 'חבר'}
+            </button>
+          </div>`).join('')}
+        <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="syncDemoCardTx()">🔄 סנכרן עסקאות חדשות</button>
+      `);
+    }
+
+    function toggleCard(id) {
+      const card = state.cards.find(c => c.id === id);
+      if (!card) return;
+      card.connected = !card.connected;
+      card.lastSync = card.connected ? 'סונכרן לפני רגע' : 'לא מחובר';
+      saveState(false, card.connected ? `${card.name} חובר` : `${card.name} נותק`);
+      openCardsModal();
+    }
+
+    function syncDemoCardTx() {
+      snapshotForUndo();
+      state.transactions.unshift({
+        id: 'sync_' + Date.now(),
+        merchant: 'סופר-פארם (סונכרן מכאל)',
+        amount: 64,
+        category: 'סופר ופארם',
+        date: new Date().toISOString().slice(0, 10)
+      });
+      state.cards.forEach(c => { if (c.connected) c.lastSync = 'סונכרן לפני רגע'; });
+      saveState(true, 'סונכרנה עסקה חדשה מהכרטיס!');
+      openCardsModal();
+    }
+
+    function openAlertsModal() {
+      const { safeCeiling, remainingSafe, pctUsed } = getMetrics();
+      openModal(`
+        <div class="card-header">
+          <h3 class="card-title">🔔 התראות שמירה על החיסכון</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
+        </div>
+        <div class="alert-banner ${pctUsed >= 90 ? 'alert-danger' : 'alert-safe'}" style="margin-bottom:14px;">
+          <strong>נוצלו ${pctUsed}% מגג ההוצאות הבטוח (₪${safeCeiling.toLocaleString()})</strong>
+          <span>נשארו ₪${Math.max(0, remainingSafe).toLocaleString()} לפני פגיעה בחיסכון.</span>
+        </div>
+        <div class="form-group">
+          <label>התראה מוקדמת ב-% מהתקציב</label>
+          <input id="thEarly" type="number" min="40" max="95" value="${state.alertThresholds.early}" />
+        </div>
+        <div class="form-group">
+          <label>התראה דחופה ב-% מהתקציב</label>
+          <input id="thUrgent" type="number" min="60" max="100" value="${state.alertThresholds.urgent}" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="saveThresholds()">שמור הגדרות התראה</button>
+      `);
+    }
+
+    function saveThresholds() {
+      snapshotForUndo();
+      state.alertThresholds.early = Number(document.getElementById('thEarly').value) || 75;
+      state.alertThresholds.urgent = Number(document.getElementById('thUrgent').value) || 90;
+      closeModal();
+      saveState(true, 'ספי ההתראה עודכנו');
+    }
+
+    function openSettingsModal() {
+      openModal(`
+        <div class="card-header">
+          <h3 class="card-title">⚙️ הגדרות pocketPlan</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">סגור</button>
+        </div>
+        <div class="form-group">
+          <label>איך לקרוא לך?</label>
+          <input id="setUserName" value="${state.userName}" />
+        </div>
+        <div class="list-item">
+          <div>
+            <strong>גודל טקסט</strong>
+            <div style="font-size:0.85em;color:var(--muted);">הגדלה לקריאה נוחה יותר</div>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="toggleTextSize()">${state.largeText ? 'גדול (פעיל)' : 'רגיל'}</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+          <button class="btn btn-primary" onclick="saveUserName()">שמור שם</button>
+          <button class="btn btn-outline" onclick="resetDemoData()">🔄 איפוס לנתוני דוגמה</button>
+        </div>
+      `);
+    }
+
+    function saveUserName() {
+      state.userName = document.getElementById('setUserName').value.trim() || 'חבר/ה';
+      closeModal();
+      saveState(false, 'השם עודכן');
+    }
+
+    function toggleTextSize() {
+      state.largeText = !state.largeText;
+      saveState(false, state.largeText ? 'גודל טקסט: גדול' : 'גודל טקסט: רגיל');
+      openSettingsModal();
+    }
+
+    function resetDemoData() {
+      snapshotForUndo();
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      closeModal();
+      saveState(true, 'הנתונים אופסו לנתוני הדוגמה');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
